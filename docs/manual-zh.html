@@ -97,7 +97,7 @@ lookpool license claim</code></pre>
 lookpool leg add --provider BaiduNetdisk --token &lt;刷新令牌&gt; --root /lookpool --name 百度一号
 lookpool leg add --provider 139Yun --token &lt;Authorization 令牌&gt; --root lookpool --name 移动一号</code></pre>
 <ol>
-  <li><code>--provider</code> 填网盘商：阿里云盘是 <code>Aliyundrive</code>，百度网盘是 <code>BaiduNetdisk</code>，中国移动云盘是 <code>139Yun</code>。</li>
+  <li><code>--provider</code> 填网盘商驱动名。望池经 OpenList 边车驱动支持几十家：国内移动云盘 <code>139Yun</code>、阿里云盘 <code>Aliyundrive</code>、百度网盘 <code>BaiduNetdisk</code>、天翼云盘、123云盘、夸克、115、蓝奏云、迅雷等；海外 OneDrive、Google Drive、Dropbox、MEGA、Box、PikPak、TeraBox 等；另有 S3、WebDAV、FTP/SFTP、SMB、本地目录。免费档 3 通道是账号数限额、不是种类限制。速度实测只验证过移动/阿里/百度三家，其余驱动支持、接入后 <code>lookpool leg test</code> 当场自验测速。</li>
   <li><code>--root</code> 是望池在这家网盘里用的专用目录，<strong>不存在会自动建</strong>；不填用默认（阿里/百度 <code>/lookpool</code>，移动填文件夹名如 <code>lookpool</code>）。加腿时会自动写读验收，不过关不会加进来并会说明原因。</li>
   <li>想让某家当主力腿，加 <code>--primary</code>。</li>
   <li>接好后跑 <code>lookpool leg test &lt;腿编号&gt;</code> 自验（腿编号用 <code>lookpool leg list</code> 看）。</li>
