@@ -1,6 +1,6 @@
 # LookPool 望池
 
-**Turn the free cloud drives you already have into a big disk for your small VPS — manifest-first reads feel like a local disk.**
+**Three expansions for your VPS — capacity, bandwidth, and fault tolerance — by pooling the cloud drives you already have into one virtual disk.**
 
 [中文说明](README.zh-CN.md) · [Manual](docs/manual-en.html) · [中文说明书](docs/manual-zh.html) · [Website](https://lookpool.us.ci/en.html)
 
@@ -9,13 +9,25 @@
 
 Measured on a JD Cloud node in China, main leg = China Mobile Cloud free tier (fast free leg) + Aliyun/Baidu free tiers as capacity legs: index lookup median 0.047 ms (100k mappings) · China Mobile Cloud free tier ~1.76 MB/s single connection, 3.48 MB/s at 8 streams · three providers speed-weighted fill a 64MiB work window in 128 s · no-window cold read of the same 64MB: 58 s · delete any whole leg, the other two rebuild completely, SHA-256 identical.
 
-## Three stacks: capacity + bandwidth + fault tolerance
+## Three expansions: capacity + bandwidth + fault tolerance
 
 LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive accounts three ways:
 
 - **Capacity stacking** — every account's quota adds up into one virtual disk; the VPS itself only keeps the index and work window. 40GB disk + your drives = up to 2TB pool on Pro (50×), bounded by your own quotas.
 - **Bandwidth stacking** — legs move blocks in parallel, weighted by measured speed; more legs, faster fills. Measured: three legs filled the window in 58 s where two legs took 197 s. What stacks is the sum of each leg's bandwidth — each leg's own tier still caps that leg (see Speed expectations).
-- **Fault-tolerance stacking** — erasure shards are placed across providers; delete any whole provider and the file still rebuilds from the rest. Measured: after deleting all Baidu-side shards, Aliyun + Mobile rebuilt 64MB hash-identical.
+- **Fault-tolerance stacking** — erasure shards are placed across providers; delete any whole provider and the file still rebuilds hash-identical; after a leg deletion, `lookpool sync` re-encodes and heals redundancy automatically. Measured: after deleting all Baidu-side shards, Aliyun + Mobile rebuilt 64MB hash-identical.
+
+
+## Features
+
+- **Manifest-first seamless reads** — blocks computed ahead, moved in parallel into a local work window; measured 64MB read ~3s vs 58s unannounced cold read.
+- **Fastest leg auto-selected** — speed-tested on connect, slow legs backfill; measured three-leg fill 58s vs two-leg 197s.
+- **Self-healing** — delete any provider, rebuild hash-identical; sync re-encodes and restores redundancy.
+- **Data always exportable** — over-limit/expiry stops additions only.
+- **Credentials stay local** — encrypted on your machine; license server cannot reach files/credentials.
+- **Free tier 3 legs / 100GB**, Pro up to 2TB; erasure overhead ~1.83x at 3 legs.
+- **Mainstream VPS systems** — Linux amd64/arm64/armv7, Windows, macOS.
+- **WebDAV / FUSE / CLI** access (WebDAV localhost only, no auth — do not expose).
 
 ## Install (recommended: GitHub Releases + checksum)
 
@@ -88,3 +100,10 @@ We sell software, not storage: files stay in your own accounts, our servers only
 ## Sidecar
 
 The client ships an OpenList sidecar (independent open-source project, AGPL) that talks to provider interfaces; license and source-access notes are bundled with the installer. This repository distributes the client executable and documentation only; source is not open (see [LICENSE](LICENSE)).
+
+## Notes on overhead, WebDAV exposure, and license renewal
+
+- **Erasure overhead**: shards total about 1.83x file size at 3 legs (6+5), 2.2x at 2 legs (5+6), 1.375x at 4+ legs (8+3). Pool capacity counts logical file size; your drive quotas hold the shards.
+- **WebDAV/panel have no built-in auth** and bind 127.0.0.1 only. Do NOT expose port 18788 to the public internet; if you must reach it remotely, put your own authenticated reverse proxy or VPN in front.
+- **License**: free credential lasts 30 days and auto-renews in the background (serve mode, when under 7 days remain); no action needed. If the license server is unreachable, a 14-day offline grace keeps full function; beyond that the pool is read-only (read + export still work, data never locked).
+- **Self-healing**: after a leg is deleted, `lookpool sync` re-encodes affected chunks at the surviving-leg ratio and restores redundancy that again survives losing any one leg.
