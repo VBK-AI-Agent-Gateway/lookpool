@@ -97,7 +97,7 @@ lookpool license claim</code></pre>
 lookpool leg add --provider BaiduNetdisk --token &lt;refresh token&gt; --root /lookpool --name BaiduOne
 lookpool leg add --provider 139Yun --token &lt;Authorization token&gt; --root lookpool --name MobileOne</code></pre>
 <ol>
-  <li><code>--provider</code> is the drive vendor: Aliyun Drive is <code>Aliyundrive</code>, Baidu Netdisk is <code>BaiduNetdisk</code>, China Mobile Cloud is <code>139Yun</code>.</li>
+  <li><code>--provider</code> is the drive driver name. Dozens of drives are supported via OpenList sidecar drivers: China Mobile Cloud <code>139Yun</code>, Aliyun Drive <code>Aliyundrive</code>, Baidu Netdisk <code>BaiduNetdisk</code>, Tianyi Cloud, 123Pan, Quark, 115, Lanzou, Thunder; OneDrive, Google Drive, Dropbox, MEGA, Box, PikPak, TeraBox; plus S3, WebDAV, FTP/SFTP, SMB, local directories. Free tier 3 legs limits account count, not drive types. Speeds are measured on Mobile/Aliyun/Baidu only; others are driver-supported — verify with <code>lookpool leg test</code> after connecting.</li>
   <li><code>--root</code> is LookPool's dedicated folder on that drive; <strong>it is auto-created if missing</strong>. Omit it for the default (Aliyun/Baidu <code>/lookpool</code>; for Mobile, a folder name such as <code>lookpool</code>). Adding a leg runs a write/read acceptance check; a leg that fails is not added and the reason is shown.</li>
   <li>To make a provider the main leg, add <code>--primary</code>.</li>
   <li>After connecting, run <code>lookpool leg test &lt;leg id&gt;</code> to self-check (see leg ids with <code>lookpool leg list</code>).</li>
