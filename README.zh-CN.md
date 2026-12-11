@@ -2,7 +2,7 @@
 
 **小硬盘 VPS，用你自有的免费网盘账号扩到几十倍——清单先行读，与本地盘无差别。**
 
-[English](README.md) · [中文说明书](docs/manual-zh.html) · [Manual](docs/manual-en.html) · [官网](http://117.72.55.234:18923/)
+[English](README.md) · [中文说明书](docs/manual-zh.html) · [Manual](docs/manual-en.html) · [官网](https://lookpool.us.ci/)
 
 | 40GB 盘 → **2TB 池（50 倍）** | 清单先行读 64MB 约 **3 秒** | 删任一家，**不丢数据** | 免费档 **3 通道 / 100GB** |
 |---|---|---|---|
@@ -17,13 +17,27 @@
 - **带宽叠加**——多条腿并行搬运、按实测速度加权，腿越多装填越快。实测：三腿装填 58 秒，两腿要 197 秒。叠加的是各腿带宽之和，单腿档位决定单腿上限（见速度预期）。
 - **容错叠加**——纠删分片跨家放置，删掉任一整家，文件照样拼回。实测：删光百度侧分片后，阿里+移动把 64MB 完整重构、哈希一致。
 
-## 一键安装
+## 安装（推荐：GitHub Releases + 校验和）
+
+从 [GitHub Releases](https://github.com/VBK-AI-Agent-Gateway/lookpool/releases) 下载对应平台客户端，用同一 Release 里的 `checksums.txt` 核对（`sha256sum -c checksums.txt`），然后：
 
 ```sh
-curl -fsSL http://117.72.55.234:18923/dl/install.sh | sh
 lookpool init
 lookpool license claim
 ```
+
+备选一键脚本（域名/HTTPS 上线前是裸 IP 明文 HTTP——把脚本直接管道进 shell 的风险请先想清楚，推荐上面的 GitHub 路径）：
+
+```sh
+curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
+```
+
+## 安全与安全试用
+
+- **凭据不出你的机器**：网盘令牌只加密存在你的 VPS 上；授权服务器碰不到你的文件与凭据，只发授权、推驱动更新。
+- **数据永远是你的**：文件在你自己的网盘账号里；超限/到期只停新增，存量永远可读、可全部导出（`lookpool export`）。
+- **可完整卸载**：导出后删 `~/.lookpool` 与程序文件即可，客户端本身不往系统里装别的东西。
+- **先安全试用**：先在闲置机器/临时虚拟机 + 不重要的测试网盘账号上装，验完存取与导出，再上正式机与正式账号。
 
 ## 兼容矩阵
 
