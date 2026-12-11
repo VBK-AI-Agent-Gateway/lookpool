@@ -26,7 +26,7 @@ lookpool init
 lookpool license claim
 ```
 
-Alternative one-line installer (plain HTTP on a bare IP until our domain/HTTPS lands — understand the risk before piping a script into your shell; the GitHub route above is the recommended one):
+Alternative one-line installer over HTTPS (still, piping any script into your shell deserves a read first; the GitHub route above is the recommended one):
 
 ```sh
 curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
