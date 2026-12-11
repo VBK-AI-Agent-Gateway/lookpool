@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs><radialGradient id="g" cx="30%" cy="20%" r="90%"><stop offset="0%" stop-color="#12294d"/><stop offset="100%" stop-color="#070c16"/></radialGradient></defs>
+<rect width="1280" height="640" fill="url(#g)"/>
+<text x="90" y="180" fill="#e8eefc" font-size="92" font-weight="bold" font-family="sans-serif">LookPool 望池</text>
+<text x="90" y="270" fill="#9fc2ff" font-size="40" font-family="sans-serif">Free cloud drives → a big disk for your VPS</text>
+<text x="90" y="400" fill="#e8eefc" font-size="44" font-family="sans-serif">40GB → 2TB (50×) · read 64MB in ~3s</text>
+<text x="90" y="470" fill="#b6c2d9" font-size="36" font-family="sans-serif">Delete any provider, lose nothing · Free 3 accounts / 100GB</text>
+<text x="90" y="560" fill="#7d8cab" font-size="30" font-family="sans-serif">Linux amd64/arm64/armv7 · Windows · macOS</text>
+</svg>
