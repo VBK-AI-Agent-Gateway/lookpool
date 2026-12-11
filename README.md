@@ -2,7 +2,7 @@
 
 **Turn the free cloud drives you already have into a big disk for your small VPS — manifest-first reads feel like a local disk.**
 
-[中文说明](README.zh-CN.md) · [Manual](docs/manual-en.html) · [中文说明书](docs/manual-zh.html) · [Website](http://117.72.55.234:18923/en.html)
+[中文说明](README.zh-CN.md) · [Manual](docs/manual-en.html) · [中文说明书](docs/manual-zh.html) · [Website](https://lookpool.us.ci/en.html)
 
 | 40GB disk → **2TB pool (50×)** | Manifest-first read 64MB in **~3 s** | Delete any provider, **lose nothing** | Free tier: **3 accounts / 100GB** |
 |---|---|---|---|
@@ -17,13 +17,27 @@ LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive ac
 - **Bandwidth stacking** — legs move blocks in parallel, weighted by measured speed; more legs, faster fills. Measured: three legs filled the window in 58 s where two legs took 197 s. What stacks is the sum of each leg's bandwidth — each leg's own tier still caps that leg (see Speed expectations).
 - **Fault-tolerance stacking** — erasure shards are placed across providers; delete any whole provider and the file still rebuilds from the rest. Measured: after deleting all Baidu-side shards, Aliyun + Mobile rebuilt 64MB hash-identical.
 
-## Install in one line
+## Install (recommended: GitHub Releases + checksum)
+
+Download the client for your platform from [GitHub Releases](https://github.com/VBK-AI-Agent-Gateway/lookpool/releases), verify it against `checksums.txt` in the same release (`sha256sum -c checksums.txt`), then:
 
 ```sh
-curl -fsSL http://117.72.55.234:18923/dl/install.sh | sh
 lookpool init
 lookpool license claim
 ```
+
+Alternative one-line installer (plain HTTP on a bare IP until our domain/HTTPS lands — understand the risk before piping a script into your shell; the GitHub route above is the recommended one):
+
+```sh
+curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
+```
+
+## Security & safe trial
+
+- **Credentials never leave your machine**: drive tokens are stored encrypted on your VPS only; our license server cannot see your files or credentials — it only issues licenses and pushes driver updates.
+- **Your data stays yours**: files live in your own drive accounts; over-limit or expiry only stops new additions, stored data remains readable and fully exportable (`lookpool export`).
+- **Fully removable**: export, then delete `~/.lookpool` and the binary; nothing else is installed system-wide by the client itself.
+- **Try it safely first**: install on a spare machine or throwaway VM with a test drive account you do not care about, verify put/get/export, then move to your real machine and accounts.
 
 ## Compatibility
 
