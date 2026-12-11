@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>说明书 — 望池 LookPool</title>
+<style>
+  :root{
+    --ink:#e8eefc; --body:#b6c2d9; --muted:#7d8cab; --line:#1c2942;
+    --brand:#4d8dff; --brand-dark:#2f6fe4; --bg:#070c16; --soft:#0b1322;
+    --code-bg:#0a1120; --radius:12px;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--body);background:var(--bg);line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(7,12,22,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:28px;height:60px;max-width:1120px;margin:0 auto;padding:0 24px}
+  .logo{font-size:18px;font-weight:700;color:var(--ink)}
+  .logo span{color:var(--brand)}
+  .nav-links{margin-left:auto;display:flex;gap:26px;font-size:14.5px}
+  .nav-links a{color:var(--body)}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  h1{font-size:31px;color:var(--ink);margin:50px 0 10px;font-weight:800;letter-spacing:-.3px}
+  h2{font-size:22px;color:var(--ink);margin:46px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:750}
+  h3{font-size:16.5px;color:var(--ink);margin:22px 0 6px}
+  p,li{font-size:15.5px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:var(--code-bg);color:#e2e8f0;border-radius:10px;padding:15px 18px;overflow-x:auto;font-size:13.8px;line-height:1.65}
+  code{background:#13203a;color:#cfe0ff;padding:1px 6px;border-radius:5px;font-size:13.8px}
+  pre code{background:none;color:inherit;padding:0}
+  .table-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:14.8px}
+  th,td{padding:11px 16px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.4px}
+  tr+tr td{border-top:1px solid var(--line)}
+  td code{white-space:nowrap}
+  .note{font-size:13.5px;color:var(--muted)}
+  .warn{border:1px solid #6b5518;background:#1a1608;border-radius:var(--radius);padding:16px 20px;margin:16px 0}
+  .warn h3{margin-top:0}
+  .toc{border:1px solid var(--line);border-radius:var(--radius);padding:18px 24px;background:#0d1626;box-shadow:var(--shadow);margin:20px 0 6px}
+  .toc strong{color:var(--ink)}
+  .toc ol{margin:10px 0 4px;padding-left:22px}
+  .toc li{font-size:15px;padding:2px 0}
+  footer{margin-top:64px;background:var(--soft);border-top:1px solid var(--line);padding:26px 0 38px;font-size:14px;color:var(--muted)}
+  footer a{margin-right:6px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <div class="logo">望池 <span>LookPool</span></div>
+  <div class="nav-links">
+    <a href="/">首页</a>
+    <a href="/status">服务状态</a>
+    <a href="/dl/">下载</a>
+    <a class="lang-btn" href="/manual/en.html" onclick="localStorage.setItem('lp-lang','en')">EN</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+
+<h1>望池 LookPool 说明书</h1>
+<p>望池把你手里各家网盘拼成一个池子，挂到 VPS 上当硬盘用。这份说明书从安装讲到把数据全部搬走，照着做就行。文中所有速度数字来自 2026-12-09 京东云国内节点实测（2 核 VPS、负载约 7、阿里云盘 + 百度网盘免费档），引用时请连背景一起看。</p>
+
+<div class="toc">
+<strong>目录</strong>
+<ol>
+  <li><a href="#install">十分钟装好</a></li>
+  <li><a href="#accounts">接账号</a></li>
+  <li><a href="#pool">建池与挂载</a></li>
+  <li><a href="#window">让干活无感</a></li>
+  <li><a href="#panel">看面板</a></li>
+  <li><a href="#limits">限额与升级</a></li>
+  <li><a href="#export">把数据全部搬走</a></li>
+  <li><a href="#faq">常见问题</a></li>
+  <li><a href="#security">数据安全</a></li>
+  <li><a href="#openlist">关于边车组件（OpenList）</a></li>
+</ol>
+</div>
+
+<h2 id="install">1. 十分钟装好</h2>
+<p>在你的 VPS 上执行一键安装命令：</p>
+<pre><code>curl -fsSL http://117.72.55.234:18923/dl/install.sh | sh</code></pre>
+<p>装完后初始化，并领取免费授权（不用注册、不用填邮箱）：</p>
+<pre><code>lookpool init
+lookpool license claim</code></pre>
+<p><code>init</code> 会在本机生成配置和索引库，打印你的机器编号；<code>license claim</code> 向授权服务领一份免费授权存到本机。装好那一刻起就可以接账号了。</p>
+
+<h2 id="accounts">2. 接账号</h2>
+<h3>步骤</h3>
+<p>接一家网盘要一样东西：该账号的<strong>刷新令牌（refresh token）</strong>。拿法：在浏览器里登录你的网盘，用 OpenList 官方的在线令牌工具（文档页有链接）扫码授权后即可拿到一串令牌，复制下来。令牌只存你本机（见第 9 章）。<strong>例外：中国移动云盘（139Yun）用的不是刷新令牌，而是 Authorization 令牌，拿法也不同，见本章末尾专节。</strong></p>
+<pre><code>lookpool leg add --provider Aliyundrive --token &lt;刷新令牌&gt; --root /lookpool --name 阿里主号
+lookpool leg add --provider BaiduNetdisk --token &lt;刷新令牌&gt; --root /lookpool --name 百度一号
+lookpool leg add --provider 139Yun --token &lt;Authorization 令牌&gt; --root lookpool --name 移动一号</code></pre>
+<ol>
+  <li><code>--provider</code> 填网盘商：阿里云盘是 <code>Aliyundrive</code>，百度网盘是 <code>BaiduNetdisk</code>，中国移动云盘是 <code>139Yun</code>。</li>
+  <li><code>--root</code> 是望池在这家网盘里用的专用目录，<strong>不存在会自动建</strong>；不填用默认（阿里/百度 <code>/lookpool</code>，移动填文件夹名如 <code>lookpool</code>）。加腿时会自动写读验收，不过关不会加进来并会说明原因。</li>
+  <li>想让某家当主力腿，加 <code>--primary</code>。</li>
+  <li>接好后跑 <code>lookpool leg test &lt;腿编号&gt;</code> 自验（腿编号用 <code>lookpool leg list</code> 看）。</li>
+</ol>
+<h3>每家接完，看三点自验</h3>
+<ol>
+  <li><strong>存储状态正常</strong>：账号能连上、状态是 work。</li>
+  <li><strong>目录能列</strong>：望池在该网盘里建的专用目录能正常列出。</li>
+  <li><strong>小文件传拉对得上</strong>：传一个 4MiB 测试块再拉回来，哈希一致。</li>
+</ol>
+<p>三点有一点不过，<code>leg test</code> 会告诉你卡在哪一步；最常见的是令牌过期，重新拿一次令牌再 <code>leg add</code> 一遍即可。</p>
+
+<h3>中国移动云盘（139Yun）专节：Authorization 令牌</h3>
+<p>移动云盘没有官方的第三方授权入口，它的令牌是登录会话用的 <strong>Authorization 令牌</strong>（和上面两家的刷新令牌不是一回事）。在你自己的手机或电脑上，有四条成熟的拿法：</p>
+<ol>
+  <li><strong>扫码登录换令牌（推荐，摩擦最小）</strong>：用社区插件 dsh-mcloud 生成二维码，拿移动云盘 App 扫码确认，即可得到令牌，不用输密码、不用开开发者工具。</li>
+  <li><strong>手机抓包取 App 令牌</strong>：在手机上抓一次移动云盘 App 的请求，从请求头里复制 Authorization。这条路拿到的令牌有效期最长。</li>
+  <li><strong>桌面浏览器开发者工具</strong>：在电脑浏览器里登录移动云盘网页版，打开开发者工具的网络面板，从任意一条云盘请求的请求头里复制 Authorization。</li>
+  <li><strong>WebView 登录自动捕获</strong>：用开源工具 yun139-sign-keeper 内嵌登录，登录成功后自动捕获令牌；它还实现了「短信验证码 → 139 邮箱单点登录 → 换云盘令牌」的全流程。</li>
+</ol>
+<p>有效期与续期：这类令牌<strong>名义有效期约 30 天</strong>，不用你每月手动换——望池的驱动会自己盯着，剩余不到 15 天时自动调官方刷新接口换新令牌并存好，只要你的机器正常开着，令牌会一直滚下去。万一刷新被打断（比如长期关机错过窗口），按上面任一条路重新拿一次，再 <code>leg add</code> 一遍即可。</p>
+<p><code>--root</code> 的差别：139 的根目录在驱动内部用文件夹 ID 定位，但你只需填<strong>文件夹名</strong>（如 <code>--root lookpool</code>），望池会自动建好并解析；这条腿就只看得见这个文件夹、碰不到你账号里的其他文件。<code>--root</code> 留空则用整个网盘根目录，不建议。</p>
+<p class="note">保管提醒：这个令牌等同于该账号的登录凭据级别，按全量凭据对待——它只存你本机加密凭据库（见第 9 章），不要发给任何人、不要贴到任何网站。</p>
+
+<div class="warn">
+<h3 style="margin-top:0">主力腿建议（重要，2026-12-10 修订）</h3>
+<p>腿和腿的速度差得很远，<strong>先接一条高速免费腿当主力</strong>，比什么都强。实测（2026-12-10，京东云国内节点）：中国移动云盘免费档单连接下载约 1.76 MB/s、8 路并发聚合约 3.48 MB/s，单个 4MiB 块只要约 2.4 秒；而阿里云盘免费档单连接下载只有约 0.032 MB/s、百度网盘账号总量封顶约 0.086 MB/s。三家一起按速度加权填一个 64MiB 工作窗口只要 128 秒（只有阿里+百度两家时是 197 秒）。所以推荐的接法是：</p>
+<p><strong>主力腿 = 中国移动云盘这类高速免费腿（扛速度和「无感」），阿里云盘、百度网盘当容量与纠删伙伴（堆容量、保「丢一家不丢数据」）。</strong>热数据和要提前搬运的数据优先放主力腿，冷数据散布到各腿。</p>
+<p><strong>付费网盘降为可选加速项</strong>：如果你手里正好有某家的付费会员，可以再接进来当第二主力；没有也不必为望池专门开——免费腿组合已经能达到上面的实测效果。</p>
+<p class="note">说明：付费档网盘的速度<strong>未实测</strong>，这里不给数字；上面移动云盘的数字是免费档实测（京东云 2 核、负载约 7 的生产背景下，直链定窗采样）。</p>
+</div>
+
+<h2 id="pool">3. 建池与使用</h2>
+<p><strong>没有单独的「建池」动作：腿接好，池子就成了。</strong>你加的每条腿自动进同一个池，存文件时望池自己按各腿速度分块存放。用池子就三类方式：</p>
+<h3>命令行（最常用）</h3>
+<pre><code>lookpool put 本地文件 /池内路径
+lookpool get /池内路径 本地路径
+lookpool ls /</code></pre>
+<p><strong>所有动作无感，前台不等网盘。</strong>望池自动测速、选最快的通道当主力（也可加腿时用 <code>--primary</code> 指定）。存文件落到本地窗口就立刻返回，打包传主力腿、分片分发各腿全在后台完成，补齐前 <code>lookpool status</code> 和 <code>ls</code> 里显示「同步中」，补齐后显示「全部已同步」。读文件优先走本地窗口和预取，其次主力腿，不等慢腿；目录和状态走本地索引、即时返回。注意同步窗口期：显示「同步中」时文件主要在这台机器上，此时机器宕机且本地数据丢失，文件可能丢；「删任一腿不丢数据」的保证在同步完成后成立。特别重要的文件可用 <code>lookpool put 文件 /路径 --wait</code> 等全部传完再返回，或跑 <code>lookpool sync</code> 立即补齐。</p>
+<h3>WebDAV（给程序和其他工具用）</h3>
+<pre><code>lookpool serve</code></pre>
+<p><code>serve</code> 会在本机 <code>127.0.0.1:18788</code> 开一个 WebDAV 服务，任何支持 WebDAV 的工具（rclone、文件管理器、你的智能体程序）都能把池子当普通网盘目录用；同一端口的 <code>/_panel</code> 是状态面板（第 5 章）。注意它只监听本机地址，要从外部访问请自己配反向代理并加好口令。</p>
+<h3>关于「挂载成本地目录」（FUSE）</h3>
+<p>望池支持 FUSE 只读挂载：<code>lookpool mount &lt;挂载点&gt;</code> 把池子挂成本地目录，池内文件可直接列出、读取（只读，不可写入）。已于 2026-12-10 在京东云宿主机（Ubuntu 22.04）实测通过：挂载后 <code>ls</code> 可见池内文件，读出的文件与池内原件 SHA-256 逐字一致，卸载干净无残留。它依赖机器上有 <code>/dev/fuse</code>；没有这个设备的 VPS（尤其是容器型）上，<code>mount</code> 会直接告诉你不可用，<code>lookpool status</code> 里也会如实标注「WebDAV+CLI 模式」——那种环境请以命令行 + WebDAV 为准。</p>
+<h3>CLI 常用命令</h3>
+<div class="table-card"><table>
+  <tr><th>命令</th><th>干什么</th></tr>
+  <tr><td><code>lookpool put 本地文件 /池内路径 [--wait]</code></td><td>把文件存进池子（前台只走主力腿秒回，慢腿后台补齐；--wait 等全部传完）</td></tr>
+  <tr><td><code>lookpool sync</code></td><td>立即补齐后台待同步分片</td></tr>
+  <tr><td><code>lookpool get /池内路径 本地路径</code></td><td>把文件取回来</td></tr>
+  <tr><td><code>lookpool ls /池内路径</code></td><td>看池子里有什么</td></tr>
+  <tr><td><code>lookpool status</code></td><td>看池子健康状态（也可打开面板，见第 5 章）</td></tr>
+</table></div>
+
+<h2 id="window">4. 让干活无感</h2>
+<p>望池的核心本事：<strong>你先告诉它接下来要干什么活、要用哪些文件，它趁你还没开干，先把数据搬到本地。</strong>等你真正开干，读的全是本地副本，跟读本地硬盘没区别。</p>
+<p>实测（2026-12-09 京东云，条件见文首）：提前搬运 4 个数据块用 129.7 秒，藏在「下决定 → 开干」的间隔里；干活时读本地副本 0.18–0.29 秒，纯本地基线 0.182 秒，无可感差别；干活期间现拉网盘 0 次。反过来，不提前递清单、干活时现拉，同样的数据要全程阻塞约 130 秒。</p>
+<h3>递清单的方法一：命令</h3>
+<p>清单是一个 JSON 文件，把接下来要用的池内文件列出来（<code>deadline</code> 是开干时间，可不填）：</p>
+<pre><code>{ "files": ["/项目A/数据.csv", "/数据集B/模型.bin"], "deadline": 1796800000 }</code></pre>
+<pre><code>lookpool prefetch 清单.json</code></pre>
+<p>望池会按各腿的实测速度加权并行把这些文件的块搬到本地缓存并钉住，搬完干活时读的就是本地。</p>
+<h3>递清单的方法二：放文件</h3>
+<p>把清单 JSON 放进本机 <code>~/.lookpool/manifests/</code> 目录，正在运行的 <code>lookpool serve</code> 会自动发现并执行，执行完文件会被改名成 <code>.done</code>。适合让脚本、定时任务或你的智能体自动递清单。</p>
+<h3>递清单的方法三：接口（给智能体/程序）</h3>
+<p><code>lookpool serve</code> 运行时，向 <code>POST http://127.0.0.1:18788/_aim</code> 发 <code>{"files":["/池内路径"]}</code> 即声明意图、后台装填窗口；<code>GET /_aim?file=/池内路径</code> 查窗口就绪度（已到块数/总块数）。任务排队时递清单，轮到开干时数据已在本地。</p>
+<p>没递清单直接打开文件也可以：打开即自动声明意图，读的过程中后续块并行搬运、边读边到，只是第一块要现拉。</p>
+<h3>提前量怎么估</h3>
+<ul>
+  <li>先看面板里的「最近填充速度」，用 <strong>要搬的数据量 ÷ 填充速度</strong> 就是最少要留的提前量。</li>
+  <li>免费档下载慢：按实测，阿里免费档单账号持续下载整腿均值大约 0.13 MB/s 量级，搬 1GB 冷数据可能要两个多小时——这种活请提前一晚递清单，或按第 2 章配一条付费主力腿。</li>
+  <li>提前量不够也不会卡死：数据按块陆续到位，先到的先能用，只是没搬到的部分要现拉、会慢。</li>
+</ul>
+
+<h2 id="panel">5. 看面板</h2>
+<p>运行 <code>lookpool serve</code> 后，浏览器打开本机 <code>http://127.0.0.1:18788/_panel</code>（在 VPS 上看可用 SSH 端口转发），或直接运行 <code>lookpool status</code>。每项指标的意思：</p>
+<div class="table-card"><table>
+  <tr><th>指标</th><th>什么意思</th></tr>
+  <tr><td>池容量 / 已用</td><td>池子逻辑总量和已存数据量（限额按这个数算，见第 6 章）</td></tr>
+  <tr><td>各腿状态</td><td>每家网盘是绿（正常）还是红（异常），红了先看是不是授权过期</td></tr>
+  <tr><td>本地缓存占用</td><td>提前搬运到本地的数据占了多少 VPS 磁盘</td></tr>
+  <tr><td>窗口状态</td><td>当前清单搬了多少、还差多少，开干前看这里确认</td></tr>
+  <tr><td>最近填充速度</td><td>最近一次提前搬运的实际速度，估提前量用它（第 4 章）</td></tr>
+  <tr><td>索引条数</td><td>池子里文件→数据块的映射条数；查询是亚毫秒级（10 万条实测按名中位数 0.047 毫秒），不用担心它拖慢</td></tr>
+  <tr><td>授权状态</td><td>当前版本、到期时间、离线宽限还剩几天</td></tr>
+</table></div>
+
+<h2 id="limits">6. 限额与升级</h2>
+<div class="table-card"><table>
+  <tr><th>版本</th><th>可接账号</th><th>池容量</th><th>VPS 台数</th><th>价格</th></tr>
+  <tr><td>免费版</td><td>≤ 3 个</td><td>≤ 100GB</td><td>1 台</td><td>¥0</td></tr>
+  <tr><td>Pro</td><td>≤ 10 个</td><td>≤ 2TB</td><td>3 台</td><td>¥15/月，年付 ¥144</td></tr>
+  <tr><td>团队版</td><td>不限</td><td>不限（以账号配额为限）</td><td>10 台</td><td>¥49/月，年付 ¥470</td></tr>
+</table></div>
+<p><strong>超限了会怎样：只停新增，不动存量。</strong>账号数或容量超限后，不能再接新账号、不能再往池子里写新数据；<strong>已经存进去的数据永远可读、可迁出</strong>（第 7 章），不会因为超限或到期把你的数据锁住。</p>
+<p><strong>怎么升级：</strong>拿到 Pro 授权码后执行 <code>lookpool license activate 你的授权码</code>，立即生效，不用重装、不用搬数据。</p>
+
+<h2 id="export">7. 把数据全部搬走</h2>
+<p>不想用了，或者想换方案，随时可以把池子里的数据<strong>完整导出成普通文件</strong>：</p>
+<pre><code>lookpool export /data/搬出目录</code></pre>
+<p>导出的就是原文件本身，目录结构和池子里一致，不带任何私有格式。导出完成后可以拿任意工具校验哈希。望池不锁数据——这是我们写在明处、你随时可以验证的承诺。</p>
+
+<h2 id="faq">8. 常见问题</h2>
+<h3>免费档为什么这么慢？</h3>
+<p>网盘商对免费账号的下载节流很重。实测（2026-12-09 京东云国内节点、负载约 7 背景）：阿里云盘免费档单条连接下载约 0.032 MB/s，只有上传（约 0.44 MB/s）的约十四分之一，而且持续下载越久、节流越紧（20 秒采样窗内 0.198 MB/s，整腿均值降到约 0.129 MB/s）。百度免费档下载呈账号级总量封顶，加连接也不涨。</p>
+<h3>慢怎么对冲？</h3>
+<ul>
+  <li><strong>多块并行</strong>：节流是按连接算的，望池把文件切成小块多路并行拉——实测阿里单家 1 路 → 8 路，采样速率严格线性放大（0.0248 → 0.1984 MB/s）。</li>
+  <li><strong>多账号叠加</strong>：实测两家一起下载，聚合 0.285 MB/s = 两家单跑之和，互不抢占。账号越多越快（2 家已实测；更多家是<strong>推算·未实测</strong>）。</li>
+  <li><strong>窗口预取</strong>：提前递清单，把慢搬运藏进空闲时间，干活时读本地（第 4 章）。</li>
+  <li><strong>付费主力腿</strong>：开一个付费网盘扛速度，免费账号堆容量（第 2 章）。</li>
+</ul>
+<h3>某一家网盘整个出问题，数据会丢吗？</h3>
+<p>不会。文件被切成带冗余的分片分散在各家：实测把百度侧分片<strong>全部删掉</strong>，只用阿里侧分片就把文件完整重构出来，SHA-256 逐字一致。（说明：实测证明的是「可重构」；一家出事后的自动无感切换调度尚未实测。）</p>
+<h3>网盘商改规矩、改接口怎么办？</h3>
+<p>这正是订阅在买的东西：<strong>驱动持续维护</strong>。各家网盘的接口由「驱动」对接，哪家改了接口，我们更新对应驱动并通过更新通道推送，你的客户端自动升级，池子不断腿。没有订阅的旧版本，驱动停更后会逐渐「瘸腿」。另外我们用探针账号每天抽查各家状态，异常会先出现在<a href="/status">状态页</a>上。网盘商对块仓库用法的长期容忍度目前<strong>观察中，终判 2026-12-16</strong>；无论哪家政策怎么变，你的数据都能用第 7 章的方法全部搬走。</p>
+<h3>授权服务器故障，我的池子会停吗？</h3>
+<p>不会。授权校验带 <strong>14 天离线宽限</strong>：授权服务器连不上时，池子照常读写，宽限期内把授权续上即可。授权服务器故障不会把你的池子打死。</p>
+<h3>文件到底存在哪？望池能看到我的文件吗？</h3>
+<p>文件切成块存在<strong>你自己的网盘账号</strong>里，索引和凭据在你自己的 VPS 上。望池的服务器只发授权、推驱动更新，拿不到你的文件。详见第 9 章。</p>
+
+<h2 id="security">9. 数据安全</h2>
+<ul>
+  <li><strong>凭据只存本机</strong>：各家网盘的登录凭据只保存在你 VPS 本地的加密存储里，不上传、不经过我们的服务器。</li>
+  <li><strong>服务端拿不到你的文件</strong>：我们的服务器只做两件事——发授权、推驱动更新。文件数据只在你的 VPS 和你的网盘账号之间流动。</li>
+  <li><strong>数据在你自己的账号里</strong>：数据块存在你名下的网盘空间，账号是你的，空间是你的。</li>
+  <li><strong>随时可全部搬走</strong>：<code>lookpool export</code> 导出普通文件，不锁数据（第 7 章）。</li>
+</ul>
+
+<h2 id="openlist">10. 关于边车组件（OpenList）</h2>
+<p>望池的客户端带一个边车组件 <strong>OpenList</strong>，负责和各家网盘的接口打交道。OpenList 是一个<strong>独立的开源项目</strong>，不是望池的自有代码，按 <strong>AGPL</strong> 许可证发布。</p>
+<ul>
+  <li>许可证全文：随安装包附带在边车目录里（<code>sidecar/LICENSE</code> 与 <code>sidecar/source-notice.txt</code>），也可到 OpenList 官方仓库查看 AGPL 许可证文本。</li>
+  <li>源码获取：OpenList 的源代码可从其官方公开仓库获取（项目主页 openlist.team 及其代码托管仓库）；我们随望池分发的边车二进制与对应版本的官方发布一致，如有修改，修改部分的源码获取方式会随版本在本节更新。</li>
+  <li>望池本体与 OpenList 是两个独立程序，通过标准接口通信；OpenList 的许可证义务只及于该组件本身。</li>
+</ul>
+
+</div>
+
+<footer><div class="wrap">
+  望池 LookPool · <a href="/">官网首页</a> · <a href="/status">服务状态</a>
+</div></footer>
+
+</body>
+</html>
