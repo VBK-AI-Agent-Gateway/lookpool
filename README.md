@@ -29,6 +29,16 @@ LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive ac
 - **Mainstream VPS systems** — Linux amd64/arm64/armv7, Windows, macOS.
 - **WebDAV / FUSE / CLI** access (WebDAV localhost only, no auth — do not expose).
 
+## Supported drives
+
+Dozens of drives connect via the OpenList sidecar drivers — not just three. The free tier's "3 legs" is an account-count limit, not a drive-type limit: pick any three accounts.
+
+- **China mainstream**: China Mobile Cloud (139), Aliyun Drive, Baidu Netdisk, Tianyi Cloud (189), 123Pan, Quark, 115, Lanzou, Thunder, UC, WPS, Lenovo, and more
+- **Global mainstream**: OneDrive, Google Drive, Dropbox, MEGA, Box, PikPak, TeraBox, Proton Drive, pCloud, Yandex, SharePoint, and more
+- **Protocols & local**: S3 object storage, WebDAV, FTP/SFTP, SMB, local directories
+
+Scope note: measured speed numbers cover the three verified drives (China Mobile Cloud / Aliyun Drive / Baidu Netdisk) only; the rest are driver-supported — run `leg test` after connecting to verify speed on your own account tier.
+
 ## Install (recommended: GitHub Releases + checksum)
 
 Download the client for your platform from [GitHub Releases](https://github.com/VBK-AI-Agent-Gateway/lookpool/releases), verify it against `checksums.txt` in the same release (`sha256sum -c checksums.txt`), then:
@@ -65,7 +75,7 @@ Statically compiled single binary, no libc dependency (glibc/musl both fine).
 
 ## Honest limits — read before you install
 
-- **Supported drives today: China Mobile Cloud (139Yun), Aliyun Drive, Baidu Netdisk** — all China-based account systems. Overseas drive legs (Google Drive etc.) are on the roadmap, **not yet released**. If you hold none of these accounts, LookPool cannot pool anything for you yet.
+- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Measured speed numbers cover only the three verified drives (China Mobile Cloud / Aliyun Drive / Baidu Netdisk); other drives are driver-supported and should be verified with `leg test` on your own account tier.
 - **Cold files wait**: a file never announced by manifest downloads on first open (64MB ≈ 48–58 s measured). Imperceptibility comes from submitting a manifest ahead of time, not magic.
 - File-class loads only (images, attachments, downloads, backups). Databases with frequent random writes do not belong in the pool.
 
