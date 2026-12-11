@@ -26,7 +26,7 @@ lookpool init
 lookpool license claim
 ```
 
-备选一键脚本（域名/HTTPS 上线前是裸 IP 明文 HTTP——把脚本直接管道进 shell 的风险请先想清楚，推荐上面的 GitHub 路径）：
+备选一键脚本（HTTPS；把脚本直接管道进 shell 前仍建议先看一遍，推荐上面的 GitHub 路径）：
 
 ```sh
 curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
