@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual — LookPool</title>
+<style>
+  :root{
+    --ink:#e8eefc; --body:#b6c2d9; --muted:#7d8cab; --line:#1c2942;
+    --brand:#4d8dff; --brand-dark:#2f6fe4; --bg:#070c16; --soft:#0b1322;
+    --code-bg:#0a1120; --radius:12px;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--body);background:var(--bg);line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(7,12,22,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:28px;height:60px;max-width:1120px;margin:0 auto;padding:0 24px}
+  .logo{font-size:18px;font-weight:700;color:var(--ink)}
+  .logo span{color:var(--brand)}
+  .nav-links{margin-left:auto;display:flex;gap:26px;font-size:14.5px}
+  .nav-links a{color:var(--body)}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  h1{font-size:31px;color:var(--ink);margin:50px 0 10px;font-weight:800;letter-spacing:-.3px}
+  h2{font-size:22px;color:var(--ink);margin:46px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:750}
+  h3{font-size:16.5px;color:var(--ink);margin:22px 0 6px}
+  p,li{font-size:15.5px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:var(--code-bg);color:#e2e8f0;border-radius:10px;padding:15px 18px;overflow-x:auto;font-size:13.8px;line-height:1.65}
+  code{background:#13203a;color:#cfe0ff;padding:1px 6px;border-radius:5px;font-size:13.8px}
+  pre code{background:none;color:inherit;padding:0}
+  .table-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:14.8px}
+  th,td{padding:11px 16px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.4px}
+  tr+tr td{border-top:1px solid var(--line)}
+  td code{white-space:nowrap}
+  .note{font-size:13.5px;color:var(--muted)}
+  .warn{border:1px solid #6b5518;background:#1a1608;border-radius:var(--radius);padding:16px 20px;margin:16px 0}
+  .warn h3{margin-top:0}
+  .toc{border:1px solid var(--line);border-radius:var(--radius);padding:18px 24px;background:#0d1626;box-shadow:var(--shadow);margin:20px 0 6px}
+  .toc strong{color:var(--ink)}
+  .toc ol{margin:10px 0 4px;padding-left:22px}
+  .toc li{font-size:15px;padding:2px 0}
+  footer{margin-top:64px;background:var(--soft);border-top:1px solid var(--line);padding:26px 0 38px;font-size:14px;color:var(--muted)}
+  footer a{margin-right:6px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <div class="logo">望池 <span>LookPool</span></div>
+  <div class="nav-links">
+    <a href="/en.html">Home</a>
+    <a href="/status-en.html">Status</a>
+    <a href="/dl/">Download</a>
+    <a class="lang-btn" href="/manual/" onclick="localStorage.setItem('lp-lang','zh')">中文</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+
+<h1>LookPool Manual</h1>
+<p>LookPool pools the cloud drives you already have into one store mounted on your VPS as a disk. This manual goes from installation to exporting all your data back out; just follow it. All speed numbers come from real tests on 2026-12-09 on a JD Cloud node in China (2-core VPS, load ~7, Aliyun Drive + Baidu Netdisk free tiers); read them with that background.</p>
+
+<div class="toc">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#install">Install in ten minutes</a></li>
+  <li><a href="#accounts">Connect accounts</a></li>
+  <li><a href="#pool">Build the pool and use it</a></li>
+  <li><a href="#window">Work imperceptibly</a></li>
+  <li><a href="#panel">The panel</a></li>
+  <li><a href="#limits">Limits and upgrades</a></li>
+  <li><a href="#export">Export all your data</a></li>
+  <li><a href="#faq">FAQ</a></li>
+  <li><a href="#security">Data security</a></li>
+  <li><a href="#openlist">About the sidecar component (OpenList)</a></li>
+</ol>
+</div>
+
+<h2 id="install">1. Install in ten minutes</h2>
+<p>Run the one-line installer on your VPS:</p>
+<pre><code>curl -fsSL http://117.72.55.234:18923/dl/install.sh | sh</code></pre>
+<p>Then initialize and claim the free license (no registration, no email):</p>
+<pre><code>lookpool init
+lookpool license claim</code></pre>
+<p><code>init</code> creates local config and the index database and prints your machine ID; <code>license claim</code> fetches a free license from the license service and stores it locally. From that moment you can connect accounts.</p>
+
+<h2 id="accounts">2. Connect accounts</h2>
+<h3>Steps</h3>
+<p>Connecting a drive takes one thing: the account's <strong>refresh token</strong>. How to get it: log in to your drive in a browser, use OpenList's official online token tool (linked from its docs), authorize by QR scan, and copy the token. The token is stored only on your machine (see Chapter 9). <strong>Exception: China Mobile Cloud (139Yun) uses an Authorization token instead of a refresh token, obtained differently — see the dedicated section at the end of this chapter.</strong></p>
+<pre><code>lookpool leg add --provider Aliyundrive --token &lt;refresh token&gt; --root /lookpool --name AliyunMain
+lookpool leg add --provider BaiduNetdisk --token &lt;refresh token&gt; --root /lookpool --name BaiduOne
+lookpool leg add --provider 139Yun --token &lt;Authorization token&gt; --root lookpool --name MobileOne</code></pre>
+<ol>
+  <li><code>--provider</code> is the drive vendor: Aliyun Drive is <code>Aliyundrive</code>, Baidu Netdisk is <code>BaiduNetdisk</code>, China Mobile Cloud is <code>139Yun</code>.</li>
+  <li><code>--root</code> is LookPool's dedicated folder on that drive; <strong>it is auto-created if missing</strong>. Omit it for the default (Aliyun/Baidu <code>/lookpool</code>; for Mobile, a folder name such as <code>lookpool</code>). Adding a leg runs a write/read acceptance check; a leg that fails is not added and the reason is shown.</li>
+  <li>To make a provider the main leg, add <code>--primary</code>.</li>
+  <li>After connecting, run <code>lookpool leg test &lt;leg id&gt;</code> to self-check (see leg ids with <code>lookpool leg list</code>).</li>
+</ol>
+<h3>After connecting, check the three-point self-test</h3>
+<ol>
+  <li><strong>Storage state OK</strong>: the account connects and its state is work.</li>
+  <li><strong>Folder listable</strong>: the dedicated folder LookPool created lists normally.</li>
+  <li><strong>Small file round-trips</strong>: a 4MiB test block uploads and downloads back with identical hash.</li>
+</ol>
+<p>If any point fails, <code>leg test</code> tells you where it stuck; most commonly the token expired — get a fresh token and run <code>leg add</code> again.</p>
+
+<h3>China Mobile Cloud (139Yun): the Authorization token</h3>
+<p>Mobile Cloud has no official third-party authorization entry; its token is the login session's <strong>Authorization token</strong> (not a refresh token like the other two). On your own phone or computer there are four mature ways to get it:</p>
+<ol>
+  <li><strong>QR login exchange (recommended, least friction)</strong>: the community plugin dsh-mcloud generates a QR code; scan-confirm in the Mobile Cloud app to get the token — no password, no devtools.</li>
+  <li><strong>Capture the app token on your phone</strong>: capture one Mobile Cloud app request and copy Authorization from the headers. This route yields the longest-lived token.</li>
+  <li><strong>Desktop browser devtools</strong>: log in to Mobile Cloud web, open the network panel, copy Authorization from any cloud request header.</li>
+  <li><strong>WebView login auto-capture</strong>: the open-source yun139-sign-keeper embeds login and captures the token automatically; it also implements the full "SMS code → 139 mailbox SSO → cloud token" flow.</li>
+</ol>
+<p>Validity and renewal: these tokens have a <strong>nominal validity of about 30 days</strong>, but you do not swap them monthly by hand — LookPool's driver watches and, with under 15 days left, calls the official refresh endpoint for a new token and stores it. As long as your machine stays on, the token keeps rolling. If renewal is interrupted (e.g. long shutdown missing the window), get a token again by any route above and re-run <code>leg add</code>.</p>
+<p><code>--root</code> difference: 139 locates its root by folder ID internally, but you only supply the <strong>folder name</strong> (e.g. <code>--root lookpool</code>); LookPool creates and resolves it. That leg then sees only this folder and cannot touch other files in your account. Leaving <code>--root</code> empty uses the whole drive root — not recommended.</p>
+<p class="note">Custody: this token is at login-credential level; treat it as a full credential. It is stored only in your local encrypted credential store (Chapter 9). Do not send it to anyone or paste it into any website.</p>
+
+<div class="warn">
+<h3 style="margin-top:0">Main-leg advice (important, revised 2026-12-10)</h3>
+<p>Legs differ enormously in speed; <strong>connect a fast free leg as the main leg first</strong> — it matters more than anything. Measured (2026-12-10, JD Cloud node in China): China Mobile Cloud free tier downloads ~1.76 MB/s single-connection, ~3.48 MB/s aggregate at 8 streams, one 4MiB block in ~2.4 s; Aliyun Drive free tier manages ~0.032 MB/s single-connection, and Baidu Netdisk caps around 0.086 MB/s account-wide. The three together, speed-weighted, fill a 64MiB work window in 128 s (Aliyun + Baidu only: 197 s). Recommended setup:</p>
+<p><strong>Main leg = a fast free leg such as China Mobile Cloud (carries speed and imperceptibility); Aliyun Drive and Baidu Netdisk as capacity and erasure partners (stack capacity, guarantee "lose one provider, lose nothing").</strong> Hot data and data to move ahead go to the main leg first; cold data spreads across legs.</p>
+<p><strong>Paid drives are demoted to an optional accelerator</strong>: if you already hold a paid membership somewhere, add it as a second main leg; otherwise there is no need to buy one for LookPool — the free-leg combination already reaches the measured results above.</p>
+<p class="note">Note: paid-tier drive speed is <strong>unmeasured</strong>; no numbers are given here. The Mobile Cloud numbers above are free-tier measurements (JD Cloud 2-core, load ~7 production background, direct-link fixed-window sampling).</p>
+</div>
+
+<h2 id="pool">3. Build the pool and use it</h2>
+<p><strong>There is no separate "create pool" action: connect legs and the pool exists.</strong> Every leg you add joins the same pool automatically; on store, LookPool places blocks by each leg's speed. Three ways to use the pool:</p>
+<h3>Command line (most common)</h3>
+<pre><code>lookpool put local-file /pool/path
+lookpool get /pool/path local-path
+lookpool ls /</code></pre>
+<p><strong>Every action is imperceptible; the foreground never waits for drives.</strong> LookPool auto-measures speed and picks the fastest channel as main leg (or specify with <code>--primary</code> when adding). Storing returns as soon as data lands in the local window; bundle upload to the main leg and shard distribution to all legs complete in the background. Until then <code>lookpool status</code> and <code>ls</code> show "syncing"; afterwards "fully synced". Reads prefer the local window and prefetch, then the main leg, never waiting on slow legs; directory and status come from the local index, instantly. Mind the sync window: while "syncing", the file mainly lives on this machine; if the machine dies and local data is lost then, the file may be lost. The "lose any leg, lose nothing" guarantee holds after sync completes. For especially important files use <code>lookpool put file /path --wait</code> to wait for full upload, or run <code>lookpool sync</code> to complete immediately.</p>
+<h3>WebDAV (for programs and other tools)</h3>
+<pre><code>lookpool serve</code></pre>
+<p><code>serve</code> opens a WebDAV service on <code>127.0.0.1:18788</code>; any WebDAV-capable tool (rclone, file managers, your agent programs) can use the pool as an ordinary drive directory. The same port's <code>/_panel</code> is the status panel (Chapter 5). It listens on localhost only; for external access, put your own reverse proxy and password in front.</p>
+<h3>Mounting as a local directory (FUSE)</h3>
+<p>LookPool supports read-only FUSE mounting: <code>lookpool mount &lt;mountpoint&gt;</code> mounts the pool as a local directory; pool files list and read directly (read-only, no writes). Measured 2026-12-10 on a JD Cloud host (Ubuntu 22.04): after mounting, <code>ls</code> shows pool files, files read out are SHA-256 identical to the pool originals, unmount is clean. It needs <code>/dev/fuse</code> on the machine; on VPSs without that device (especially container-type), <code>mount</code> tells you directly it is unavailable and <code>lookpool status</code> honestly labels "WebDAV+CLI mode" — in such environments use CLI + WebDAV.</p>
+<h3>Common CLI commands</h3>
+<div class="table-card"><table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>lookpool put local-file /pool/path [--wait]</code></td><td>Store a file into the pool (foreground main-leg only, returns at once, slow legs complete in background; --wait waits for everything)</td></tr>
+  <tr><td><code>lookpool sync</code></td><td>Complete pending background shards now</td></tr>
+  <tr><td><code>lookpool get /pool/path local-path</code></td><td>Fetch a file back</td></tr>
+  <tr><td><code>lookpool ls /pool/path</code></td><td>See what is in the pool</td></tr>
+  <tr><td><code>lookpool status</code></td><td>Pool health (or open the panel, Chapter 5)</td></tr>
+</table></div>
+
+<h2 id="window">4. Work imperceptibly</h2>
+<p>LookPool's core trick: <strong>tell it in advance what work is coming and which files it needs; it moves the data local before you start.</strong> When work begins you read local copies, indistinguishable from a local disk.</p>
+<p>Measured (2026-12-09 JD Cloud, conditions at the top): moving 4 blocks ahead took 129.7 s, hidden in the "decide → start" gap; reading local copies during work took 0.18–0.29 s vs a pure-local baseline of 0.182 s, no perceptible difference; back-source fetches during work: 0. Conversely, without a manifest, fetching the same data on demand blocks for ~130 s.</p>
+<h3>Manifest method 1: command</h3>
+<p>A manifest is a JSON file listing pool files you will use next (<code>deadline</code> is the start time, optional):</p>
+<pre><code>{ "files": ["/projectA/data.csv", "/datasetB/model.bin"], "deadline": 1796800000 }</code></pre>
+<pre><code>lookpool prefetch manifest.json</code></pre>
+<p>LookPool moves these files' blocks into the local cache in parallel, weighted by each leg's measured speed, and pins them; during work you read local.</p>
+<h3>Manifest method 2: drop a file</h3>
+<p>Drop the manifest JSON into <code>~/.lookpool/manifests/</code>; a running <code>lookpool serve</code> discovers and executes it automatically, renaming it to <code>.done</code> afterwards. Suits scripts, cron jobs, or your agent submitting manifests automatically.</p>
+<h3>Manifest method 3: API (for agents/programs)</h3>
+<p>While <code>lookpool serve</code> runs, <code>POST http://127.0.0.1:18788/_aim</code> with <code>{"files":["/pool/path"]}</code> declares intent and fills the window in the background; <code>GET /_aim?file=/pool/path</code> reports window readiness (blocks arrived / total). Submit the manifest while the task queues; by the time it runs, data is local.</p>
+<p>Opening a file without a manifest also works: opening declares intent automatically, and later blocks move in parallel while you read — only the first block is fetched on demand.</p>
+<h3>Estimating lead time</h3>
+<ul>
+  <li>Check "recent fill speed" on the panel: <strong>data to move ÷ fill speed</strong> is the minimum lead time to leave.</li>
+  <li>Free tiers download slowly: measured, an Aliyun free account's sustained whole-leg average is around 0.13 MB/s; moving 1GB of cold data can take over two hours — submit that manifest the night before, or configure a paid main leg per Chapter 2.</li>
+  <li>Short lead time never deadlocks: blocks arrive progressively, arrived parts are usable first; only unarrived parts fetch on demand and feel slow.</li>
+</ul>
+
+<h2 id="panel">5. The panel</h2>
+<p>After <code>lookpool serve</code>, open <code>http://127.0.0.1:18788/_panel</code> in a browser (use SSH port forwarding to view it from your VPS), or just run <code>lookpool status</code>. What each metric means:</p>
+<div class="table-card"><table>
+  <tr><th>Metric</th><th>Meaning</th></tr>
+  <tr><td>Pool capacity / used</td><td>Logical pool total and stored data (limits count this, Chapter 6)</td></tr>
+  <tr><td>Leg states</td><td>Each provider green (OK) or red (anomaly); if red, first check whether authorization expired</td></tr>
+  <tr><td>Local cache usage</td><td>How much VPS disk the moved-ahead data occupies</td></tr>
+  <tr><td>Window state</td><td>How much of the current manifest has moved, how much remains; check before starting work</td></tr>
+  <tr><td>Recent fill speed</td><td>Actual speed of the latest move-ahead; use it to estimate lead time (Chapter 4)</td></tr>
+  <tr><td>Index entries</td><td>File→block mappings in the pool; queries are sub-millisecond (100k entries measured, by-name median 0.047 ms), no need to worry it slows you down</td></tr>
+  <tr><td>License state</td><td>Current tier, expiry, days of offline grace left</td></tr>
+</table></div>
+
+<h2 id="limits">6. Limits and upgrades</h2>
+<div class="table-card"><table>
+  <tr><th>Tier</th><th>Accounts</th><th>Pool capacity</th><th>VPS nodes</th><th>Price</th></tr>
+  <tr><td>Free</td><td>≤ 3</td><td>≤ 100GB</td><td>1</td><td>¥0</td></tr>
+  <tr><td>Pro</td><td>≤ 10</td><td>≤ 2TB</td><td>3</td><td>¥15/month, ¥144/year</td></tr>
+  <tr><td>Team</td><td>Unlimited</td><td>Unlimited (bounded by account quotas)</td><td>10</td><td>¥49/month, ¥470/year</td></tr>
+</table></div>
+<p><strong>Over the limit: only new additions stop, existing data is untouched.</strong> Beyond account or capacity limits you cannot connect new accounts or write new data; <strong>data already stored stays readable and exportable forever</strong> (Chapter 7). Over-limit or expiry never locks your data.</p>
+<p><strong>Upgrading:</strong> with a Pro activation code, run <code>lookpool license activate YOUR-CODE</code>; it takes effect immediately, no reinstall, no data move.</p>
+
+<h2 id="export">7. Export all your data</h2>
+<p>Whenever you want out, or want a different scheme, export the pool <strong>completely as ordinary files</strong>:</p>
+<pre><code>lookpool export /data/export-dir</code></pre>
+<p>Exported files are the originals themselves, directory structure matching the pool, no proprietary format. Verify hashes afterwards with any tool. LookPool does not lock data — a promise stated in the open that you can verify any time.</p>
+
+<h2 id="faq">8. FAQ</h2>
+<h3>Why are free tiers so slow?</h3>
+<p>Providers throttle free-account downloads heavily. Measured (2026-12-09, JD Cloud node in China, load ~7 background): Aliyun Drive free tier downloads ~0.032 MB/s on a single connection, about one fourteenth of upload (~0.44 MB/s), and sustained downloading tightens throttling further (0.198 MB/s inside a 20 s sampling window, whole-leg average down to ~0.129 MB/s). Baidu free tier caps download account-wide; more connections do not help.</p>
+<h3>How is slowness offset?</h3>
+<ul>
+  <li><strong>Parallel blocks</strong>: throttling is per-connection; LookPool splits files into blocks and pulls many streams — measured on Aliyun alone, 1 → 8 streams scaled sampling rate strictly linearly (0.0248 → 0.1984 MB/s).</li>
+  <li><strong>Stacked accounts</strong>: measured, two providers downloading together aggregate 0.285 MB/s = the sum of each alone, no stealing. More accounts, more speed (2 measured; more is <strong>projected, unmeasured</strong>).</li>
+  <li><strong>Window prefetch</strong>: submit a manifest ahead, hide slow moving in idle time, read local during work (Chapter 4).</li>
+  <li><strong>Paid main leg</strong>: one paid drive carries speed, free accounts stack capacity (Chapter 2).</li>
+</ul>
+<h3>If one provider fails entirely, is data lost?</h3>
+<p>No. Files are split into redundant shards spread across providers: measured by deleting <strong>all</strong> Baidu-side shards, Aliyun-side shards alone rebuilt the file completely, SHA-256 identical. (Note: measured is "reconstructible"; automatic imperceptible failover scheduling after a provider incident is not yet measured.)</p>
+<h3>What if a provider changes its rules or interface?</h3>
+<p>That is what the subscription buys: <strong>continuous driver maintenance</strong>. Each provider's interface is handled by a "driver"; when a provider changes its interface, we update that driver and push it through the update channel; your client upgrades automatically and the pool keeps its legs. Old versions without a subscription gradually go lame as drivers stop updating. Probe accounts also spot-check providers daily; anomalies appear first on the <a href="/status-en.html">status page</a>. Provider tolerance of block-store usage is <strong>under observation, final verdict 2026-12-16</strong>; whatever any provider's policy becomes, Chapter 7 exports everything.</p>
+<h3>If the license server fails, does my pool stop?</h3>
+<p>No. License checks carry a <strong>14-day offline grace</strong>: if the license server is unreachable, the pool reads and writes normally; renew within the grace period. A license-server outage cannot kill your pool.</p>
+<h3>Where do files actually live? Can LookPool see them?</h3>
+<p>Files are split into blocks stored in <strong>your own cloud-drive accounts</strong>; index and credentials sit on your VPS. LookPool servers only issue licenses and push driver updates and cannot reach your files. See Chapter 9.</p>
+
+<h2 id="security">9. Data security</h2>
+<ul>
+  <li><strong>Credentials stay local</strong>: drive login credentials live only in encrypted storage on your VPS; never uploaded, never through our servers.</li>
+  <li><strong>Servers cannot reach your files</strong>: our servers do two things — issue licenses, push driver updates. File data flows only between your VPS and your drive accounts.</li>
+  <li><strong>Data in your own accounts</strong>: blocks live in drive space under your name; the accounts and the space are yours.</li>
+  <li><strong>Export everything any time</strong>: <code>lookpool export</code> produces ordinary files; data is never locked (Chapter 7).</li>
+</ul>
+
+<h2 id="openlist">10. About the sidecar component (OpenList)</h2>
+<p>The LookPool client ships a sidecar component, <strong>OpenList</strong>, which talks to each provider's interface. OpenList is an <strong>independent open-source project</strong>, not LookPool's own code, released under the <strong>AGPL</strong> license.</p>
+<ul>
+  <li>License text: bundled with the installer in the sidecar directory (<code>sidecar/LICENSE</code> and <code>sidecar/source-notice.txt</code>), and available in OpenList's official repository.</li>
+  <li>Source: OpenList source is available from its official public repository (project site openlist.team and its code hosting); the sidecar binary we distribute matches the corresponding official release; if modified, source access for the modifications will be updated in this section with the version.</li>
+  <li>LookPool itself and OpenList are two independent programs communicating over a standard interface; OpenList's license obligations apply to that component only.</li>
+</ul>
+
+</div>
+
+<footer><div class="wrap">
+  LookPool · <a href="/en.html">Home</a> · <a href="/status-en.html">Status</a>
+</div></footer>
+
+</body>
+</html>
