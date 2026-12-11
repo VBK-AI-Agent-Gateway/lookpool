@@ -1,0 +1,49 @@
+LookPool 望池 — Proprietary Software License / 专有软件使用条款
+
+Copyright (c) 2026 LookPool. All rights reserved. / 版权所有。
+
+This repository distributes the LookPool client executable and documentation
+only. The source code is not open source and is not included.
+
+本仓库仅分发望池客户端可执行程序与说明文档。源码不开放，不包含在本仓库中。
+
+1. Grant / 授权
+   You may download and use the client executable free of charge within the
+   free tier limits: up to 3 connected drive accounts, 100GB pool capacity,
+   1 VPS node. Paid tiers (Pro / Team) are activated by activation code and
+   raise these limits as described in the README/manual.
+
+   您可以免费下载使用客户端可执行程序，免费档限额：可接账号 ≤3 个、
+   池容量 ≤100GB、VPS 台数 1 台。付费版（Pro/团队版）凭激活码开通，
+   限额提升见 README/说明书。
+
+2. Restrictions / 限制
+   You may not copy, modify, reverse engineer, decompile, or redistribute
+   the executable, nor circumvent tier limits or license checks, except
+   where applicable law expressly permits.
+
+   未经许可，不得复制、修改、逆向工程、反编译或再分发可执行程序，
+   不得绕过限额或授权校验，法律明确允许的除外。
+
+3. Your data / 您的数据
+   Your files are stored only in your own cloud-drive accounts. LookPool
+   servers issue licenses and push driver updates only and cannot access
+   your files or drive credentials. Stored data remains readable and fully
+   exportable regardless of tier or expiry.
+
+   您的文件只存在您自己的网盘账号里。望池服务器只发授权、推驱动更新，
+   拿不到您的文件与网盘凭据。存量数据不论版本与到期与否，永远可读、
+   可全部导出。
+
+4. Third-party component / 第三方组件
+   The client ships an OpenList sidecar (independent open-source project,
+   AGPL). Its license text and source-access notice are bundled with the
+   installer (sidecar/LICENSE, sidecar/source-notice.txt).
+
+   客户端带 OpenList 边车组件（独立开源项目，AGPL），许可证全文与源码
+   获取说明随安装包附带（sidecar/LICENSE、sidecar/source-notice.txt）。
+
+5. Warranty / 担保
+   The software is provided "as is", without warranty of any kind.
+
+   本软件按「现状」提供，不作任何担保。
