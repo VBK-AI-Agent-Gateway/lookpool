@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+<rect width="960" height="360" fill="#070c16"/>
+<rect x="40" y="70" width="300" height="220" rx="16" fill="#0b1322" stroke="#4d8dff" stroke-width="2"/>
+<text x="190" y="115" fill="#e8eefc" font-size="26" text-anchor="middle" font-family="sans-serif">你的 VPS</text>
+<rect x="70" y="140" width="240" height="60" rx="10" fill="#12233f"/>
+<text x="190" y="177" fill="#9fc2ff" font-size="20" text-anchor="middle" font-family="sans-serif">本地工作窗</text>
+<rect x="70" y="215" width="240" height="50" rx="10" fill="#0a1120" stroke="#1c2942"/>
+<text x="190" y="247" fill="#b6c2d9" font-size="18" text-anchor="middle" font-family="sans-serif">轻量索引</text>
+<text x="470" y="150" fill="#7d8cab" font-size="17" text-anchor="middle" font-family="sans-serif">提前递清单 →</text>
+<text x="470" y="240" fill="#7d8cab" font-size="17" text-anchor="middle" font-family="sans-serif">← 纠删分片</text>
+<g font-family="sans-serif">
+<rect x="600" y="50" width="320" height="70" rx="14" fill="#0b1322" stroke="#4d8dff" stroke-width="2"/>
+<text x="760" y="82" fill="#e8eefc" font-size="21" text-anchor="middle">中国移动云盘</text>
+<text x="760" y="106" fill="#4d8dff" font-size="15" text-anchor="middle">主力腿（高速）</text>
+<rect x="600" y="145" width="320" height="70" rx="14" fill="#0b1322" stroke="#1c2942"/>
+<text x="760" y="187" fill="#e8eefc" font-size="21" text-anchor="middle">阿里云盘</text>
+<rect x="600" y="240" width="320" height="70" rx="14" fill="#0b1322" stroke="#1c2942"/>
+<text x="760" y="282" fill="#e8eefc" font-size="21" text-anchor="middle">百度网盘</text>
+</g>
+<path d="M340 105 L600 85" stroke="#4d8dff" stroke-width="2" fill="none"/>
+<path d="M340 180 L600 180" stroke="#33507e" stroke-width="2" fill="none"/>
+<path d="M340 255 L600 275" stroke="#33507e" stroke-width="2" fill="none"/>
+<text x="190" y="330" fill="#7d8cab" font-size="16" text-anchor="middle" font-family="sans-serif">干活读本地 · 64MB ~3s</text>
+<text x="480" y="335" fill="#4d8dff" font-size="19" text-anchor="middle" font-family="sans-serif">容量叠加 · 带宽叠加 · 容错叠加</text>
+</svg>
