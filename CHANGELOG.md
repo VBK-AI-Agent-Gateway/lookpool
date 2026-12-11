@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2 (2026-12-11)
+- Leg-loss self-healing: `sync` detects orphaned shards and re-encodes affected blocks onto surviving legs, restoring redundancy (verified: delete one leg, sync, delete another, still reconstructs with matching SHA-256).
+- Fast-fail cold reads: unreachable shards are abandoned immediately and reconstruction proceeds from other shards instead of waiting out retry backoff.
+- Linux full package added (`lookpool-linux-amd64-full.tar.gz`, client + sidecar); Windows full package rebuilt with the fixed client.
+- Docs: three expansions (capacity / bandwidth / fault tolerance) as the headline, feature list, and full supported-drives list via OpenList sidecar drivers (dozens of drives; measured speeds cover China Mobile / Aliyun / Baidu; free-tier "3 legs" is an account-count limit, not a drive-type limit).
+- Docs: erasure overhead figures, WebDAV no-auth exposure warning, license renewal/grace behavior.
+
 ## v0.1.1 (2026-12-11)
 - Official site and license service moved to https://lookpool.us.ci (HTTPS); client default license endpoint updated.
 - Free license term extended from 3 days to 30 days with automatic background renewal.
