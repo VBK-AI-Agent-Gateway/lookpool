@@ -1,0 +1,76 @@
+# LookPool 望池
+
+**Turn the free cloud drives you already have into a big disk for your small VPS — manifest-first reads feel like a local disk.**
+
+[中文说明](README.zh-CN.md) · [Manual](docs/manual-en.html) · [中文说明书](docs/manual-zh.html) · [Website](http://117.72.55.234:18923/en.html)
+
+| 40GB disk → **2TB pool (50×)** | Manifest-first read 64MB in **~3 s** | Delete any provider, **lose nothing** | Free tier: **3 accounts / 100GB** |
+|---|---|---|---|
+
+Measured on a JD Cloud node in China, main leg = China Mobile Cloud free tier (fast free leg) + Aliyun/Baidu free tiers as capacity legs: index lookup median 0.047 ms (100k mappings) · China Mobile Cloud free tier ~1.76 MB/s single connection, 3.48 MB/s at 8 streams · three providers speed-weighted fill a 64MiB work window in 128 s · no-window cold read of the same 64MB: 58 s · delete any whole leg, the other two rebuild completely, SHA-256 identical.
+
+## Three stacks: capacity + bandwidth + fault tolerance
+
+LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive accounts three ways:
+
+- **Capacity stacking** — every account's quota adds up into one virtual disk; the VPS itself only keeps the index and work window. 40GB disk + your drives = up to 2TB pool on Pro (50×), bounded by your own quotas.
+- **Bandwidth stacking** — legs move blocks in parallel, weighted by measured speed; more legs, faster fills. Measured: three legs filled the window in 58 s where two legs took 197 s. What stacks is the sum of each leg's bandwidth — each leg's own tier still caps that leg (see Speed expectations).
+- **Fault-tolerance stacking** — erasure shards are placed across providers; delete any whole provider and the file still rebuilds from the rest. Measured: after deleting all Baidu-side shards, Aliyun + Mobile rebuilt 64MB hash-identical.
+
+## Install in one line
+
+```sh
+curl -fsSL http://117.72.55.234:18923/dl/install.sh | sh
+lookpool init
+lookpool license claim
+```
+
+## Compatibility
+
+Statically compiled single binary, no libc dependency (glibc/musl both fine).
+
+| Platform | Arch | Client | OpenList sidecar | Tested |
+|---|---|---|---|---|
+| Linux (Ubuntu/Debian/CentOS/Rocky/Alma/Alpine…) | amd64 | ✓ | ✓ official build | Container smoke: Ubuntu 22.04 ✓ Debian 12 ✓ Alpine 3.19 ✓ Rocky 9 ✓; production on JD Cloud Ubuntu |
+| Linux | arm64 | ✓ | Official build, packaging to verify | Not yet tested |
+| Linux | armv7 | ✓ (no FUSE; WebDAV+CLI) | Official build, to verify | Not yet tested |
+| Windows Server / Windows | amd64 | ✓ (no FUSE; WebDAV+CLI) | Official build, to verify | Not yet tested |
+| macOS | amd64/arm64 | ✓ | Official build, to verify | Not yet tested |
+
+## Honest limits — read before you install
+
+- **Supported drives today: China Mobile Cloud (139Yun), Aliyun Drive, Baidu Netdisk** — all China-based account systems. Overseas drive legs (Google Drive etc.) are on the roadmap, **not yet released**. If you hold none of these accounts, LookPool cannot pool anything for you yet.
+- **Cold files wait**: a file never announced by manifest downloads on first open (64MB ≈ 48–58 s measured). Imperceptibility comes from submitting a manifest ahead of time, not magic.
+- File-class loads only (images, attachments, downloads, backups). Databases with frequent random writes do not belong in the pool.
+
+## Speed expectations — your drive tier sets the ceiling
+
+Pool speed is capped by **your own drive accounts' tiers**, not by LookPool. Measured free-tier download magnitudes: China Mobile Cloud ~1.76 MB/s single connection (3.48 MB/s at 8 streams) — a fast free leg; Aliyun Drive free ~0.032 MB/s single connection; Baidu Netdisk free caps around 0.086 MB/s account-wide. A paid membership on any provider changes the picture completely (paid-tier speed unmeasured by us; no numbers claimed).
+
+Manifest-first hides moving time inside your lead time; it cannot hide an account's own rate cap. **Recommended setup: at least one fast leg as main leg** (China Mobile Cloud free, or any provider with membership), remaining free accounts as capacity legs. With three slow free legs only, position the pool as **large cold storage / backup**, not a fast disk.
+
+At connect time, `lookpool leg test` measures each leg and tells you plainly whether it is fast, medium, or a slow free leg, and what to do about it.
+
+## How it works
+
+![How LookPool works](docs/how-it-works-en.svg)
+
+1. **Connect accounts** — drives you already have; start with a fast free leg such as China Mobile Cloud as the main leg. Credentials live only on your machine.
+2. **Pool them** — files split into blocks, erasure shards spread across providers, the VPS keeps a lightweight index. One provider down, the others rebuild.
+3. **Move ahead, work imperceptibly** — submit a manifest while work queues; blocks move in parallel into the local work window; during work you read local copies, zero back-source fetches.
+
+Every action is imperceptible: storing returns from the local window while shards distribute in the background (sync state visible, `--wait` for important files); reads prefer window and main leg; directory queries hit the local index in milliseconds.
+
+## Pricing
+
+| Tier | Accounts | Pool capacity | VPS nodes | Price |
+|---|---|---|---|---|
+| Free | ≤3 | ≤100GB | 1 | ¥0 |
+| Pro | ≤10 | ≤2TB | 3 | ¥15/month, ¥144/year |
+| Team | Unlimited | Unlimited | 10 | ¥49/month, ¥470/year |
+
+We sell software, not storage: files stay in your own accounts, our servers only issue licenses and push driver updates. Over the limit, only new additions stop — stored data stays readable and fully exportable forever (`lookpool export`).
+
+## Sidecar
+
+The client ships an OpenList sidecar (independent open-source project, AGPL) that talks to provider interfaces; license and source-access notes are bundled with the installer. This repository distributes the client executable and documentation only; source is not open (see [LICENSE](LICENSE)).
