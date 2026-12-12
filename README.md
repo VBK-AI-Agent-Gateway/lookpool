@@ -119,3 +119,7 @@ The client ships an OpenList sidecar (independent open-source project, AGPL) tha
 - **Self-healing**: after a leg is deleted, `lookpool sync` re-encodes affected chunks at the surviving-leg ratio and restores redundancy that again survives losing any one leg.
 
 LAN drive (paired ends): run `lookpool-lan -dir <dir> -pass <pw> -code <paircode> -capacity 100` at home/NAS/spare PC to offer disk space; LookPool on the VPS joins with the same pair code. A LAN leg is just one more leg type in the same mechanism.
+
+Baota plugin: Software Store -> Third-party apps -> import lookpool-baota-plugin.zip (download station /dl/).
+
+LAN pairing: double-click lookpool-lan at home, pick a drive, enter the 6-digit code in Baota plugin/VPS.
