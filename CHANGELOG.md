@@ -1,5 +1,11 @@
 # Changelog
 
+
+## v0.1.3 (2026-12-11)
+
+- Fix: sync now detects shards deleted provider-side while the leg config still exists, and re-uploads them to restore redundancy (previously reported "all synced").
+- Website/README: three expansions hero, feature list, supported-drives list (dozens via sidecar drivers; measured speeds cover Mobile/Aliyun/Baidu only).
+
 ## v0.1.2 (2026-12-11)
 - Leg-loss self-healing: `sync` detects orphaned shards and re-encodes affected blocks onto surviving legs, restoring redundancy (verified: delete one leg, sync, delete another, still reconstructs with matching SHA-256).
 - Fast-fail cold reads: unreachable shards are abandoned immediately and reconstruction proceeds from other shards instead of waiting out retry backoff.
