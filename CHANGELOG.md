@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.4 (2026-12-12)
+
+- External-feedback fixes: local-leg shard-deletion self-healing in `sync` (detects missing shards and re-uploads; verification failures now warn explicitly instead of silently skipping).
+- WebDav URL passed to `--local-path` now errors with the correct setup instead of trying to mkdir the URL; driver names are case-insensitive.
+- New `leg rm` command (re-encodes onto surviving legs).
+- Quota semantics aligned between product and docs: capacity over-limit stops writes; account-count limit stops adding legs only.
+- Windows zip completed: QUICKSTART.txt, sidecar/LICENSE, sidecar/source-notice.txt.
+- agent.log records shard fetches; fixed garbled Chinese log text and contradictory license/status display.
+- Honest limits: Windows/macOS/arm real-hardware runs and WebDav/S3 leg measurements not yet covered - treat those paths as experimental.
+
 
 ## v0.1.3 (2026-12-11)
 
