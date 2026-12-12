@@ -119,4 +119,6 @@ curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
 - **授权**：免费凭证 30 天，后台自动续期（serve 模式，剩余不足 7 天时换新），无需操作。授权服务器连不上时 14 天离线宽限功能正常；超宽限只读（可读可导出，数据永不锁）。
 - **自愈**：删腿后 `lookpool sync` 按存活腿数重编码受影响块、恢复冗余，恢复后删任一存活腿仍可重构。
 
-已验证可接：移动/阿里/百度（真实）、local/WebDav/S3/FTP（模拟）；局域网硬盘经 WebDAV/FTP/SMB 接入需 VPS 能连通（同局域网/VPN/端口转发）。
+已验证可接：移动/阿里/百度（真实）、local/WebDav/S3/FTP/SFTP（模拟）；
+
+局域网硬盘（两端配对）：家里/NAS/闲置电脑运行 `lookpool-lan -dir 硬盘目录 -pass 密码 -code 配对码 -capacity 100` 供出硬盘空间，VPS 望池用同一配对码接入；局域网腿只是多一类腿接入同一机制。
