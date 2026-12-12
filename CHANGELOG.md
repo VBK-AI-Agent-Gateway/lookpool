@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.5 (2026-12-12)
+
+- Red-team verification rounds (new external-verification mechanism): WebDav/S3/FTP/SFTP/SMB leg driver parameters fixed (previously could not connect); WebDav and S3 verified with local simulated services (add leg, store, delete shards, sync self-heal, hash match).
+- `sync` now re-verifies shards actually landed (up to 3 rounds); "sync complete" means truly on disk. Sidecar crash auto-recovery; offline leg does not crash reads.
+- License hardening: invalid signature now forces read-only (writes blocked, reads/export still work) instead of trusting tampered quota/expiry.
+- Fixes: concurrent put false "sync incomplete" report; `rm` of nonexistent file now errors; help text includes `leg rm`; Chinese error messages.
+- Honest limits: Windows/macOS/arm real-hardware, FTP/SFTP/SMB simulated runs, other drivers individually, and license grace long-cycle not yet covered; binaries unsigned.
+
 ## v0.1.4 (2026-12-12)
 
 - External-feedback fixes: local-leg shard-deletion self-healing in `sync` (detects missing shards and re-uploads; verification failures now warn explicitly instead of silently skipping).
