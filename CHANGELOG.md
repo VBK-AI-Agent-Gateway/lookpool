@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.6 (2026-12-12)
+
+- LAN drive paired-ends client (`lookpool-lan`): run it at home/NAS/spare PC to offer disk space (capacity cap), it dials out to the relay so no port mapping is needed; LookPool on the VPS joins with the same pair code. This is a supplement/extension of the original design: a LAN leg is just one more leg type in the same mechanism - the three expansions (capacity / bandwidth / fault tolerance) and the core mechanism (manifest-first, transfer window, planner, unified erasure blocks) are unchanged.
+- External-verification red-team fixes: LAN-leg shard-deletion self-healing false success fixed (sidecar cache expiry 0, put deletes before upload, recursive list, sync final re-verification - missing shards now error instead of reporting complete); offline leg sync no longer reports false completion; wrong pair code fails fast (20s) instead of hanging; `-capacity 0` rejected at startup; package/docs reconciliation (checksums regenerated, README LAN paired-ends usage, stale wording removed). Verified: delete all 6 LAN shards, sync heals them back on disk, hash match.
+- Verified connectable: China Mobile / Aliyun / Baidu (real accounts), local / WebDav / S3 / FTP / SFTP / SMB (simulated), LAN paired-ends (simulated/relay). Other drivers connect with on-the-spot self-test.
+- Honest limits: Windows/macOS/arm real-hardware runs, LAN relay public-network long-term stability, other drivers individually, and license grace long-cycle not yet covered; binaries unsigned.
+
 ## v0.1.5 (2026-12-12)
 
 - Red-team verification rounds (new external-verification mechanism): WebDav/S3/FTP/SFTP/SMB leg driver parameters fixed (previously could not connect); WebDav and S3 verified with local simulated services (add leg, store, delete shards, sync self-heal, hash match).
