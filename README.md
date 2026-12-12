@@ -75,7 +75,7 @@ Statically compiled single binary, no libc dependency (glibc/musl both fine).
 
 ## Honest limits — read before you install
 
-- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Verified connectable: China Mobile/Aliyun/Baidu (real accounts), local/WebDav/S3/FTP (simulated tests). A LAN drive can join via WebDAV/FTP/SMB if the VPS can reach it (same LAN, VPN, or port forwarding). Other drives are driver-supported and self-verify at connect time with `leg test`.
+- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Verified connectable: China Mobile/Aliyun/Baidu (real accounts), local/WebDav/S3/FTP/SFTP (simulated tests). A LAN drive can join via WebDAV/FTP/SMB if the VPS can reach it (same LAN, VPN, or port forwarding). Other drives are driver-supported and self-verify at connect time with `leg test`.
 - **Cold files wait**: a file never announced by manifest downloads on first open (64MB ≈ 48–58 s measured). Imperceptibility comes from submitting a manifest ahead of time, not magic.
 - File-class loads only (images, attachments, downloads, backups). Databases with frequent random writes do not belong in the pool.
 
@@ -117,3 +117,5 @@ The client ships an OpenList sidecar (independent open-source project, AGPL) tha
 - **WebDAV/panel have no built-in auth** and bind 127.0.0.1 only. Do NOT expose port 18788 to the public internet; if you must reach it remotely, put your own authenticated reverse proxy or VPN in front.
 - **License**: free credential lasts 30 days and auto-renews in the background (serve mode, when under 7 days remain); no action needed. If the license server is unreachable, a 14-day offline grace keeps full function; beyond that the pool is read-only (read + export still work, data never locked).
 - **Self-healing**: after a leg is deleted, `lookpool sync` re-encodes affected chunks at the surviving-leg ratio and restores redundancy that again survives losing any one leg.
+
+LAN drive (paired ends): run `lookpool-lan -dir <dir> -pass <pw> -code <paircode> -capacity 100` at home/NAS/spare PC to offer disk space; LookPool on the VPS joins with the same pair code. A LAN leg is just one more leg type in the same mechanism.
