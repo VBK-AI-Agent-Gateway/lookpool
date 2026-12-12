@@ -75,7 +75,7 @@ Statically compiled single binary, no libc dependency (glibc/musl both fine).
 
 ## Honest limits — read before you install
 
-- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Measured speed numbers cover only the three verified drives (China Mobile Cloud / Aliyun Drive / Baidu Netdisk); other drives are driver-supported and should be verified with `leg test` on your own account tier.
+- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Verified connectable: China Mobile/Aliyun/Baidu (real accounts), local/WebDav/S3/FTP (simulated tests). A LAN drive can join via WebDAV/FTP/SMB if the VPS can reach it (same LAN, VPN, or port forwarding). Other drives are driver-supported and self-verify at connect time with `leg test`.
 - **Cold files wait**: a file never announced by manifest downloads on first open (64MB ≈ 48–58 s measured). Imperceptibility comes from submitting a manifest ahead of time, not magic.
 - File-class loads only (images, attachments, downloads, backups). Databases with frequent random writes do not belong in the pool.
 
