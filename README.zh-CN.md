@@ -122,3 +122,7 @@ curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
 已验证可接：移动/阿里/百度（真实）、local/WebDav/S3/FTP/SFTP（模拟）；
 
 局域网硬盘（两端配对）：家里/NAS/闲置电脑运行 `lookpool-lan -dir 硬盘目录 -pass 密码 -code 配对码 -capacity 100` 供出硬盘空间，VPS 望池用同一配对码接入；局域网腿只是多一类腿接入同一机制。
+
+宝塔插件：软件商店→第三方应用→导入 lookpool-baota-plugin.zip（下载站 /dl/）。
+
+局域网配对：家里电脑双击 lookpool-lan 选硬盘显示6位码，宝塔插件/VPS 输码接入。
