@@ -118,8 +118,8 @@ The client ships an OpenList sidecar (independent open-source project, AGPL) tha
 - **License**: free credential lasts 30 days and auto-renews in the background (serve mode, when under 7 days remain); no action needed. If the license server is unreachable, a 14-day offline grace keeps full function; beyond that the pool is read-only (read + export still work, data never locked).
 - **Self-healing**: after a leg is deleted, `lookpool sync` re-encodes affected chunks at the surviving-leg ratio and restores redundancy that again survives losing any one leg.
 
-LAN drive (paired ends): run `lookpool-lan -dir <dir> -pass <pw> -code <paircode> -capacity 100` at home/NAS/spare PC to offer disk space; LookPool on the VPS joins with the same pair code. A LAN leg is just one more leg type in the same mechanism.
-
 Baota plugin: Software Store -> Third-party apps -> import lookpool-baota-plugin.zip (download station /dl/).
 
-LAN pairing: double-click lookpool-lan at home, pick a drive, enter the 6-digit code in Baota plugin/VPS.
+LAN direct tunnel: home lookpool-lan -vps VPS_IP:18992, VPS lookpool-lan -mode server authorizes. No third-party relay.
+
+No Baota needed: VPS runs lookpool-lan -mode server, home client dials in, leg add WebDav 127.0.0.1:18993. Baota plugin is optional.
