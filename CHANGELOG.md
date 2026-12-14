@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.1.7 (draft, not released)
+
+- Pack shards: new writes are pack-format; older binaries cannot read them (and may falsely report all synced). `lookpool rollback-check` guards rollback; new binary dual-reads pack + legacy. See release notes draft.
+- sync now verifies provider-side shard existence unconditionally (pack by name+length, legacy by .sXX+length); unreachable legs report "not verified" instead of false completion. Background sync-worker re-verifies every 10 min.
+- Bundle-cleanup guardrail: interim bundles are deleted only after a clean provider-side verification (zero missing, no unverified leg holding shards) within the last 2 hours; a dirty verification invalidates the stamp, so cleanup can never destroy the last copy on DB state alone.
+- Provider-level shard dispersion (same provider/host accounts count as one; default cap 55% of a block, floor 3 shards elsewhere); dead legs receive no new shards; status warns on concentrated legacy shards (no auto-rebalance).
+- Speed-test anti-fake: cache hits excluded, samples clamped (default 64MiB/s).
+- status/get redundancy warnings; `lookpool version`; atomic get/export writes.
+- Speed figures re-labeled per node: Europe/Koofr free ~4.3MiB/s shard bytes (~3.2 logical), cold read 1.9-4.1MiB/s, put foreground seconds; China Mobile slow from Europe; JD-node figures separate. Koofr via WebDav driver documented.
+- Platform coverage labeled experimental except Linux amd64 (measured main).
+- Honest limits: Windows/macOS/arm real-hardware, other drivers individually, license grace long-cycle not yet covered; binaries unsigned.
+
 ## v0.1.6 (2026-12-12)
 
 - LAN drive paired-ends client (`lookpool-lan`): run it at home/NAS/spare PC to offer disk space (capacity cap), it dials out to the relay so no port mapping is needed; LookPool on the VPS joins with the same pair code. This is a supplement/extension of the original design: a LAN leg is just one more leg type in the same mechanism - the three expansions (capacity / bandwidth / fault tolerance) and the core mechanism (manifest-first, transfer window, planner, unified erasure blocks) are unchanged.
