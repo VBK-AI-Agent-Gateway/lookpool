@@ -64,6 +64,8 @@
 <div class="wrap">
 
 <h1>望池 LookPool 说明书</h1>
+<p>已验证可接：移动/阿里/百度（真实）、local/WebDav/S3/FTP/SFTP/SMB（模拟）；局域网硬盘直连：家里电脑 lookpool-lan -vps VPS_IP:18992 -dir 硬盘目录 -pass 密码，VPS 端 lookpool-lan -mode server -pass 密码 授权放行，无第三方中继/配对码；望池 leg add --provider WebDav --root http://127.0.0.1:18993 接入。</p>
+<p><strong>当前版本 v0.1.6</strong>（2026-12-12）：sync 新增分片缺失检测——腿还在、分片被删时逐腿核对补齐。下载：<a href="https://github.com/VBK-AI-Agent-Gateway/lookpool/releases/tag/v0.1.6">GitHub v0.1.6</a> 或<a href="/dl/">下载站</a>。</p>
 <p>望池把你手里各家网盘拼成一个池子，挂到 VPS 上当硬盘用。这份说明书从安装讲到把数据全部搬走，照着做就行。文中所有速度数字来自 2026-12-09 京东云国内节点实测（2 核 VPS、负载约 7、阿里云盘 + 百度网盘免费档），引用时请连背景一起看。</p>
 
 <div class="toc">
@@ -241,5 +243,5 @@ lookpool ls /</code></pre>
   望池 LookPool · <a href="/">官网首页</a> · <a href="/status">服务状态</a>
 </div></footer>
 
-</body>
+<section><h2>v0.1.7 说明（草稿）</h2><p>速度分节点标注：欧洲节点 Koofr 免费档直连聚合落地约 4.3 MiB/s（分片字节；逻辑约 3.2 MiB/s），冷读约 1.9–4.1 MiB/s，put 前台秒回；移动腿欧洲实测慢，移动/阿里/百度数字为京东云国内节点口径，分开看。Koofr 经 WebDav 驱动接入（地址/应用密码以 Koofr 账户设置页为准），接完 leg test 自验。pack 分片不可降级读：旧版读不了且可能谎报全部已同步，回滚前先跑 lookpool rollback-check，必要时新版 export 整池导出核对再换旧版重新 put；新版双读 pack 与旧格式。平台：Linux amd64 实测主力，arm64/arm、Windows、macOS 实验版（真机未覆盖）。</p></section></body>
 </html>
