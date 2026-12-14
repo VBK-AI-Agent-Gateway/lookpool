@@ -64,6 +64,8 @@
 <div class="wrap">
 
 <h1>LookPool Manual</h1>
+<p>Verified: China Mobile/Aliyun/Baidu (real), local/WebDav/S3/FTP/SFTP/SMB (simulated); LAN direct tunnel: home lookpool-lan -vps VPS_IP:18992 -dir <disk dir> -pass <password>, VPS lookpool-lan -mode server -pass <password> authorizes, no third-party relay/pair code; leg add WebDav http://127.0.0.1:18993.</p>
+<p><strong>Current version v0.1.6</strong> (2026-12-12): sync now detects shards deleted provider-side and re-uploads them. Download: <a href="https://github.com/VBK-AI-Agent-Gateway/lookpool/releases/tag/v0.1.6">GitHub v0.1.6</a> or the <a href="/dl/">download mirror</a>.</p>
 <p>LookPool pools the cloud drives you already have into one store mounted on your VPS as a disk. This manual goes from installation to exporting all your data back out; just follow it. All speed numbers come from real tests on 2026-12-09 on a JD Cloud node in China (2-core VPS, load ~7, Aliyun Drive + Baidu Netdisk free tiers); read them with that background.</p>
 
 <div class="toc">
@@ -241,5 +243,5 @@ lookpool ls /</code></pre>
   LookPool · <a href="/en.html">Home</a> · <a href="/status-en.html">Status</a>
 </div></footer>
 
-</body>
+<section><h2>v0.1.7 notes (draft)</h2><p>Speeds are per-node: Europe node Koofr free tier direct aggregate ~4.3 MiB/s shard bytes (~3.2 MiB/s logical), cold reads ~1.9-4.1 MiB/s, put returns in seconds foreground. China Mobile leg measured slow from Europe; Mobile/Aliyun/Baidu figures are JD Cloud China-node figures - do not mix. Koofr connects via the WebDav driver (URL/app password from Koofr account settings); self-verify with leg test. Pack shards cannot be read by older binaries (which may falsely report all synced): run lookpool rollback-check before rollback; if needed export with the new binary and re-put with the old. New binary reads both formats. Platforms: Linux amd64 measured main; arm64/arm, Windows, macOS experimental (no real-hardware coverage yet).</p></section></body>
 </html>
