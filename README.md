@@ -124,7 +124,7 @@ LAN direct tunnel: home lookpool-lan -vps VPS_IP:18992, VPS lookpool-lan -mode s
 
 No Baota needed: VPS runs lookpool-lan -mode server, home client dials in, leg add WebDav 127.0.0.1:18993. Baota plugin is optional.
 
-## v0.1.7 notes (release draft)
+## v0.1.7 notes
 
 - **Speed figures with real conditions (per-node, do not mix)**: Europe node, Koofr free tier direct-connect aggregate landing ~4.3 MiB/s in shard bytes (~3.2 MiB/s logical data), cold reads ~1.9-4.1 MiB/s, `put` returns in seconds in the foreground (shards complete in background). The China Mobile leg measured slow from the Europe node and is not the Europe main-leg figure; Mobile/Aliyun/Baidu figures above are JD Cloud (China) node measurements. Your ceiling depends on your account tier and node-to-provider path; run `lookpool leg test` after connecting.
 - **Koofr**: connect via the WebDav driver - `lookpool leg add --provider WebDav --root <WebDAV URL from your Koofr account settings>`, with the account/app password from Koofr settings; then self-verify with `leg test` (Europe free-tier measured above; China-node Koofr not measured, no figure claimed).
