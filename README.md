@@ -26,7 +26,7 @@ LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive ac
 - **Data always exportable** — over-limit/expiry stops additions only.
 - **Credentials stay local** — encrypted on your machine; license server cannot reach files/credentials.
 - **Free tier 3 legs / 100GB**, Pro up to 2TB; erasure overhead ~1.83x at 3 legs.
-- **Mainstream VPS systems** — Linux amd64/arm64/armv7, Windows, macOS.
+- **Mainstream VPS systems (experimental coverage)** — Linux amd64 measured main; arm64/armv7, Windows, macOS built but not real-hardware verified, labeled experimental.
 - **WebDAV / FUSE / CLI** access (WebDAV localhost only, no auth — do not expose).
 
 ## Supported drives
@@ -34,7 +34,7 @@ LookPool gives your VPS a **virtual disk** built by stacking your cloud-drive ac
 Dozens of drives connect via the OpenList sidecar drivers — not just three. The free tier's "3 legs" is an account-count limit, not a drive-type limit: pick any three accounts.
 
 - **China mainstream**: China Mobile Cloud (139), Aliyun Drive, Baidu Netdisk, Tianyi Cloud (189), 123Pan, Quark, 115, Lanzou, Thunder, UC, WPS, Lenovo, and more
-- **Global mainstream**: OneDrive, Google Drive, Dropbox, MEGA, Box, PikPak, TeraBox, Proton Drive, pCloud, Yandex, SharePoint, and more
+- **Global mainstream**: Koofr (via WebDav driver, see v0.1.7 notes), OneDrive, Google Drive, Dropbox, MEGA, Box, PikPak, TeraBox, Proton Drive, pCloud, Yandex, SharePoint, and more
 - **Protocols & local**: S3 object storage, WebDAV, FTP/SFTP, SMB, local directories
 
 Scope note: measured speed numbers cover the three verified drives (China Mobile Cloud / Aliyun Drive / Baidu Netdisk) only; the rest are driver-supported — run `leg test` after connecting to verify speed on your own account tier.
@@ -75,7 +75,7 @@ Statically compiled single binary, no libc dependency (glibc/musl both fine).
 
 ## Honest limits — read before you install
 
-- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Verified connectable: China Mobile/Aliyun/Baidu (real accounts), local/WebDav/S3/FTP/SFTP (simulated tests). A LAN drive can join via WebDAV/FTP/SMB if the VPS can reach it (same LAN, VPN, or port forwarding). Other drives are driver-supported and self-verify at connect time with `leg test`.
+- **Dozens of drives supported** via the OpenList sidecar drivers (see "Supported drives" above) — China and global mainstream, S3/WebDAV and local directories included. Verified connectable: China Mobile/Aliyun/Baidu (real accounts), local/WebDav/S3/FTP/SFTP (simulated tests). LAN direct tunnel: home lookpool-lan -vps VPS_IP:18992 -dir <disk dir> -pass <password>, VPS lookpool-lan -mode server -pass <password> authorizes, no third-party relay/pair code; leg add WebDav http://127.0.0.1:18993. Other drives are driver-supported and self-verify at connect time with `leg test`.
 - **Cold files wait**: a file never announced by manifest downloads on first open (64MB ≈ 48–58 s measured). Imperceptibility comes from submitting a manifest ahead of time, not magic.
 - File-class loads only (images, attachments, downloads, backups). Databases with frequent random writes do not belong in the pool.
 
@@ -123,3 +123,10 @@ Baota plugin: Software Store -> Third-party apps -> import lookpool-baota-plugin
 LAN direct tunnel: home lookpool-lan -vps VPS_IP:18992, VPS lookpool-lan -mode server authorizes. No third-party relay.
 
 No Baota needed: VPS runs lookpool-lan -mode server, home client dials in, leg add WebDav 127.0.0.1:18993. Baota plugin is optional.
+
+## v0.1.7 notes (release draft)
+
+- **Speed figures with real conditions (per-node, do not mix)**: Europe node, Koofr free tier direct-connect aggregate landing ~4.3 MiB/s in shard bytes (~3.2 MiB/s logical data), cold reads ~1.9-4.1 MiB/s, `put` returns in seconds in the foreground (shards complete in background). The China Mobile leg measured slow from the Europe node and is not the Europe main-leg figure; Mobile/Aliyun/Baidu figures above are JD Cloud (China) node measurements. Your ceiling depends on your account tier and node-to-provider path; run `lookpool leg test` after connecting.
+- **Koofr**: connect via the WebDav driver - `lookpool leg add --provider WebDav --root <WebDAV URL from your Koofr account settings>`, with the account/app password from Koofr settings; then self-verify with `leg test` (Europe free-tier measured above; China-node Koofr not measured, no figure claimed).
+- **Pack shards cannot be read by older binaries (important)**: this version writes pack-format shards; older binaries cannot read them and may falsely report "all synced". Do not simply swap back. Run `lookpool rollback-check` first; if pack shards exist, export the whole pool with the new binary (`lookpool export`), verify, then re-put with the old version. The new binary reads both pack and legacy shards; no migration needed.
+- **Platform coverage**: Linux amd64 is the measured main platform; arm64/arm, Windows and macOS builds are provided but not yet real-hardware verified - treat as experimental.
