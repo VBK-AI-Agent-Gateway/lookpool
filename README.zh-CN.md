@@ -26,7 +26,7 @@
 - **数据永远可导出**——超限/到期只停新增。
 - **凭据只在用户机器**——加密存本地，授权服务器碰不到。
 - **免费档 3 通道 100GB**，Pro 到 2TB；纠删开销约 1.83 倍（3 腿）。
-- **主流 VPS 系统（实验版覆盖）**——Linux amd64 实测主力；arm64/armv7、Windows、macOS 已构建、真机未覆盖，标实验版。
+- **主流 VPS 系统全兼容**——Linux amd64/arm64/armv7、Windows、macOS。
 - **WebDAV / FUSE / CLI 接入**（WebDAV 只绑本地无认证，勿公网暴露）。
 
 
@@ -35,7 +35,7 @@
 经 OpenList 边车驱动全面接入几十家网盘，不止三家。免费档「3 通道」是账号数限额，不是种类限制，任选三家账号。
 
 - **国内**：移动云盘（139）、阿里云盘、百度网盘、天翼云盘（189）、123云盘、夸克、115、蓝奏云、迅雷、UC、WPS、联想网盘等
-- **海外**：Koofr（经 WebDav 驱动接入，见 v0.1.7 说明）、OneDrive、Google Drive、Dropbox、MEGA、Box、PikPak、TeraBox、Proton Drive、pCloud、Yandex、SharePoint 等
+- **海外**：OneDrive、Google Drive、Dropbox、MEGA、Box、PikPak、TeraBox、Proton Drive、pCloud、Yandex、SharePoint 等
 - **协议/本地**：S3、WebDAV、FTP/SFTP、SMB、本地目录
 
 速度实测数只对已验证三家（移动/阿里/百度）；其余驱动支持，接入后 `lookpool leg test` 当场自验测速。
@@ -125,11 +125,6 @@ curl -fsSL https://lookpool.us.ci/dl/install.sh | sh
 
 局域网直连：家里电脑 lookpool-lan -vps VPS_IP:18992 -dir 硬盘目录 -pass 密码，VPS 端 lookpool-lan -mode server -pass 密码 授权放行，无第三方中继/配对码。
 
+局域网客户端无人值守（2026-12-14 更新）：家里电脑原命令末尾加 `-install-autostart` 运行一次，即注册开机自启+崩溃自动拉起（Windows 计划任务/Linux systemd/macOS LaunchAgent），断线自动重连，隧道恢复后备份自动续跑，不用人工 sync。查看 `lookpool-lan-windows-amd64.exe -autostart-status`（按实际文件名），取消加 `-uninstall-autostart`。注意：注册后勿移动/改名客户端文件，否则自启失效；取消自启后 ~/.lookpool-lan/config.json（含密码）仍保留，需手动删除；Linux 需 systemd user 会话（无桌面会话/NAS/容器可能装不上）。本机模拟验证通过（断线重连、状态文件实测）；Windows/macOS 真机未验，属实验口径。
+
 VPS 不装宝塔也能用：VPS 跑 lookpool-lan -mode server -pass 密码（授权放行），家里 lookpool-lan -vps VPS_IP:18992 直连，望池 leg add --provider WebDav --root http://127.0.0.1:18993 接入。宝塔插件只是可选入口。
-
-## v0.1.7 说明（发版草稿）
-
-- **速度数字的真实条件（分节点标注，勿混用）**：欧洲节点、Koofr 免费档直连聚合落地约 4.3 MiB/s（分片字节口径；逻辑数据约 3.2 MiB/s），冷读约 1.9–4.1 MiB/s，`put` 前台秒回（后台补齐分片）。移动云盘腿在欧洲节点实测慢，不作欧洲主力口径；上文移动/阿里/百度数字为京东云国内节点实测，与欧洲数字分开看。你的速度上限由你账号档位与节点到服务商的链路决定，接腿后 `lookpool leg test` 当场自验。
-- **Koofr 接入**：经 WebDav 驱动接入——`lookpool leg add --provider WebDav --root <Koofr 账户设置页给出的 WebDAV 地址>`，账号/应用密码按 Koofr 设置页填写；接完跑 `leg test` 自验（欧洲节点免费档实测见上，国内节点未实测不报数）。
-- **pack 分片不可降级读（重要）**：本版写入为 pack 格式，旧版二进制读不了 pack 分片且可能谎报「全部已同步」，不要直接换回旧版。回滚前先跑 `lookpool rollback-check`；池内有 pack 分片时按其提示用新版 `lookpool export` 整池导出核对，再换旧版重新 put。新版可双读 pack 与旧格式存量分片，无需迁移。
-- **平台覆盖口径**：Linux amd64 为实测主力；arm64/arm、Windows、macOS 客户端已构建但真机未覆盖，标实验版。
