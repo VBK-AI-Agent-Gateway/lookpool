@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.1.7 (draft, not released)
+## v0.1.7 (2026-12-14)
 
-- Pack shards: new writes are pack-format; older binaries cannot read them (and may falsely report all synced). `lookpool rollback-check` guards rollback; new binary dual-reads pack + legacy. See release notes draft.
+- Pack shards: new writes are pack-format; older binaries cannot read them (and may falsely report all synced). `lookpool rollback-check` guards rollback; new binary dual-reads pack + legacy. See release notes.
 - sync now verifies provider-side shard existence unconditionally (pack by name+length, legacy by .sXX+length); unreachable legs report "not verified" instead of false completion. Background sync-worker re-verifies every 10 min.
 - Bundle-cleanup guardrail: interim bundles are deleted only after a clean provider-side verification (zero missing, no unverified leg holding shards) within the last 2 hours; a dirty verification invalidates the stamp, so cleanup can never destroy the last copy on DB state alone.
 - Provider-level shard dispersion (same provider/host accounts count as one; default cap 55% of a block, floor 3 shards elsewhere); dead legs receive no new shards; status warns on concentrated legacy shards (no auto-rebalance).
